@@ -1,0 +1,168 @@
+openapi: 3.1.0
+info:
+  title: Stella Shop backend — custom store routes
+  version: 1.0.0
+  description: |
+    Custom routes added to the Medusa v2.23 backend. All /store/* routes require the `x-publishable-api-key`
+    header (Medusa rejects requests without it with 400). Amounts are AED major units, VAT inclusive.
+    Standard Medusa Store API endpoints used by the storefront are listed under `x-medusa-store-endpoints`;
+    their shapes are Medusa's (see https://docs.medusajs.com/api/store) and are mapped to contracts/src/domain.ts
+    by the storefront data layer.
+servers:
+  - url: http://localhost:9000
+security:
+  - publishableKey: []
+paths:
+  /store/catalog/products:
+    get:
+      operationId: listCatalogProducts
+      summary: List products with filters, sort, facets and pagination (category pages, search, home rows, related)
+      parameters:
+        - { name: region_id, in: query, required: true, schema: { type: string, example: reg_01J... } }
+        - { name: category, in: query, schema: { type: string, example: mobiles-tablets }, description: Category handle incl. descendants. Unknown → 404. }
+        - { name: collection, in: query, schema: { type: string, enum: [featured, new-arrivals] }, description: Unknown → 404. }
+        - { name: q, in: query, schema: { type: string, minLength: 1, maxLength: 100 }, description: "Trimmed; case-insensitive match on title, subtitle, description, metadata.brand. Empty after trim → 400." }
+        - name: brand
+          in: query
+          style: form
+          explode: true
+          schema: { type: array, maxItems: 20, items: { type: string } }
+        - { name: price_min, in: query, schema: { type: number, minimum: 0 } }
+        - { name: price_max, in: query, schema: { type: number, minimum: 0 }, description: "Must be ≥ price_min, else 400." }
+        - { name: in_stock, in: query, schema: { type: boolean }, description: 'Accepts "1", "true", "0", "false".' }
+        - { name: on_sale, in: query, schema: { type: boolean } }
+        - { name: exclude_id, in: query, schema: { type: string } }
+        - { name: sort, in: query, schema: { type: string, enum: [featured, newest, price_asc, price_desc, name_asc], default: featured } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, maximum: 1000, default: 1 } }
+        - { name: page_size, in: query, schema: { type: integer, enum: [12, 24, 48], default: 24 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CatalogResponse' }
+        '400':
+          description: Invalid query (zod) or missing publishable key
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MedusaError' }
+        '404':
+          description: Unknown category, collection or region
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MedusaError' }
+      x-behaviour:
+        - Only published products in the publishable key's sales channel.
+        - "Sort ties: featured → sort_rank asc, created_at desc, id asc; newest → created_at desc, id asc; price_* → price asc/desc then title asc; name_asc → title (en, case-insensitive) then id."
+        - Facets follow CatalogFacets docs in contracts/src/catalog.ts.
+        - "Hard cap: scans at most 1000 products; logs a warning above that."
+components:
+  securitySchemes:
+    publishableKey:
+      type: apiKey
+      in: header
+      name: x-publishable-api-key
+  schemas:
+    Money:
+      type: object
+      required: [amount, currency_code]
+      properties:
+        amount: { type: number, example: 1899 }
+        currency_code: { type: string, const: aed }
+    ProductCard:
+      type: object
+      required: [id, handle, title, subtitle, brand, thumbnail, price, original_price, on_sale, discount_percent, in_stock, variant_count, default_variant_id, category_handle, created_at]
+      properties:
+        id: { type: string }
+        handle: { type: string }
+        title: { type: string }
+        subtitle: { type: [string, 'null'] }
+        brand: { type: string }
+        thumbnail: { type: [string, 'null'], format: uri }
+        price: { $ref: '#/components/schemas/Money' }
+        original_price: { oneOf: [{ $ref: '#/components/schemas/Money' }, { type: 'null' }] }
+        on_sale: { type: boolean }
+        discount_percent: { type: [integer, 'null'] }
+        in_stock: { type: boolean }
+        variant_count: { type: integer, minimum: 1 }
+        default_variant_id: { type: [string, 'null'] }
+        category_handle: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+    FacetValue:
+      type: object
+      required: [value, label, count]
+      properties:
+        value: { type: string }
+        label: { type: string }
+        count: { type: integer }
+    CatalogResponse:
+      type: object
+      required: [products, page, page_size, total, total_pages, facets, category]
+      properties:
+        products: { type: array, items: { $ref: '#/components/schemas/ProductCard' } }
+        page: { type: integer }
+        page_size: { type: integer, enum: [12, 24, 48] }
+        total: { type: integer }
+        total_pages: { type: integer }
+        facets:
+          type: object
+          required: [brands, price, categories]
+          properties:
+            brands: { type: array, items: { $ref: '#/components/schemas/FacetValue' } }
+            price:
+              oneOf:
+                - type: object
+                  required: [min, max]
+                  properties: { min: { type: number }, max: { type: number } }
+                - type: 'null'
+            categories: { type: array, items: { $ref: '#/components/schemas/FacetValue' } }
+        category:
+          oneOf:
+            - type: object
+              required: [id, handle, name, parent_handle]
+              properties:
+                id: { type: string }
+                handle: { type: string }
+                name: { type: string }
+                parent_handle: { type: [string, 'null'] }
+            - type: 'null'
+    MedusaError:
+      type: object
+      required: [type, message]
+      properties:
+        type: { type: string, example: not_found }
+        message: { type: string }
+
+x-medusa-store-endpoints:
+  # Standard Medusa v2 endpoints the storefront data layer uses (via @medusajs/js-sdk). Header x-publishable-api-key
+  # on every /store call; Authorization: Bearer <jwt> where marked auth.
+  regions: [GET /store/regions]
+  categories:
+    - GET /store/product-categories?include_descendants_tree=true&parent_category_id=null&fields=...
+    - GET /store/product-categories?handle=<handle>
+  products:
+    - GET /store/products?handle=<handle>&region_id=<id>&fields=*variants.calculated_price,+variants.inventory_quantity,*variants.options,*options,*images,*categories,+metadata
+  cart:
+    - POST /store/carts {region_id}
+    - GET /store/carts/{id}
+    - POST /store/carts/{id} {email, shipping_address, billing_address}
+    - POST /store/carts/{id}/line-items {variant_id, quantity}
+    - POST /store/carts/{id}/line-items/{line_id} {quantity}
+    - DELETE /store/carts/{id}/line-items/{line_id}
+    - POST /store/carts/{id}/customer (auth) # transfer cart on login
+    - GET /store/shipping-options?cart_id=<id>
+    - POST /store/carts/{id}/shipping-methods {option_id}
+    - GET /store/payment-providers?region_id=<id>
+    - POST /store/payment-collections {cart_id}
+    - POST /store/payment-collections/{id}/payment-sessions {provider_id}
+    - POST /store/carts/{id}/complete
+  orders:
+    - GET /store/orders/{id}
+    - GET /store/orders?limit=10&offset=..&order=-created_at (auth)
+  auth:
+    - POST /auth/customer/emailpass {email, password} -> {token}
+    - POST /auth/customer/emailpass/register {email, password} -> {token}
+    - POST /store/customers (Bearer registration token) {email, first_name, last_name, phone}
+    - GET /store/customers/me (auth)
+    - DELETE /auth/session
+  health: [GET /health]
