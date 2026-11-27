@@ -14,7 +14,7 @@
     "seed": "dotenv -e ../../.env -e ../../.env.example -- medusa exec ./src/scripts/seed.ts",
     "create-admin": "dotenv -e ../../.env -e ../../.env.example -- sh -c 'medusa user -e \"$MEDUSA_ADMIN_EMAIL\" -p \"$MEDUSA_ADMIN_PASSWORD\"'",
     "test:unit": "TEST_TYPE=unit dotenv -e ../../.env -e ../../.env.example -- jest src --passWithNoTests",
-    "test:integration": "TEST_TYPE=integration:http dotenv -e ../../.env -e ../../.env.example -- jest integration-tests --passWithNoTests --runInBand --forceExit",
+    "test:integration": "NODE_OPTIONS=--experimental-vm-modules TEST_TYPE=integration:http dotenv -e ../../.env -e ../../.env.example -- jest integration-tests --passWithNoTests --runInBand --forceExit",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

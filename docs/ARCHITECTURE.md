@@ -310,6 +310,17 @@ Full list with defaults: `contracts/env.md` (Foundation copies it into `.env.exa
 - 2026-11-28 · Ports: storefront 3100, backend 9000, Postgres 5442, Redis 6390 (other local projects use 3000–3010,
   5432, 8000). (architect)
 - 2026-11-28 · Billing = shipping address; single test payment provider; two flat-rate shipping options. (architect)
+- 2026-11-28 · `medusa build` keeps pnpm's default isolated linker. With it the admin Vite build failed:
+  `Rolldown failed to resolve import "@medusajs/dashboard" from ".medusa/client/entry.jsx"` (and then
+  `"@medusajs/admin-shared" from "virtual:medusa/i18n"`), because both are dependencies of
+  `@medusajs/admin-bundler`, not of the backend. `node-linker=hoisted` in `apps/backend/.npmrc` had no effect: pnpm
+  11 takes `nodeLinker` only from the workspace root and would hoist the whole workspace. Instead
+  `medusa-config.ts` resolves both packages through `@medusajs/medusa` → `@medusajs/admin-bundler` and aliases
+  them in `admin.vite`. Revisit when upgrading Medusa. (E1-T2)
+- 2026-11-28 · The backend imports contract runtime values through `src/lib/contracts-runtime.ts` (`require()`
+  of the CJS build, types via a `resolution-mode: import` type import). A plain `import` from
+  `@stella-shop/contracts` fails TS1479 under `module: Node16`, because the contracts `exports` give one top-level
+  `types` (ESM `index.d.ts`) for both conditions. (E1-T2)
 
 ### Revision v2 (critique of 2026-11-28)
 
