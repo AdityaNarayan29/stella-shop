@@ -1,0 +1,18 @@
+{
+  "customer": {
+    "id": "cus_01JD7X4N2B6V8R0Y3T5W7Q9ZCD",
+    "email": "layla@stella.test",
+    "company_name": null,
+    "first_name": "Layla",
+    "last_name": "Haddad",
+    "phone": "+971501234567",
+    "has_account": true,
+    "metadata": null,
+    "default_billing_address_id": null,
+    "default_shipping_address_id": null,
+    "addresses": [],
+    "created_at": "2026-11-28T08:00:00.000Z",
+    "updated_at": "2026-11-28T08:00:00.000Z",
+    "deleted_at": null
+  }
+}

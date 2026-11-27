@@ -1,0 +1,27 @@
+{
+  "regions": [
+    {
+      "id": "reg_01JD7X1Q8M7Q3VQ0Z4E2H5K9AB",
+      "name": "United Arab Emirates",
+      "currency_code": "aed",
+      "automatic_taxes": true,
+      "countries": [
+        {
+          "iso_2": "ae",
+          "iso_3": "are",
+          "num_code": "784",
+          "name": "UNITED ARAB EMIRATES",
+          "display_name": "United Arab Emirates",
+          "region_id": "reg_01JD7X1Q8M7Q3VQ0Z4E2H5K9AB"
+        }
+      ],
+      "metadata": null,
+      "created_at": "2026-11-28T08:00:00.000Z",
+      "updated_at": "2026-11-28T08:00:00.000Z",
+      "deleted_at": null
+    }
+  ],
+  "count": 1,
+  "offset": 0,
+  "limit": 50
+}

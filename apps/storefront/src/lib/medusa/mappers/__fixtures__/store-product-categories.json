@@ -1,0 +1,79 @@
+{
+  "product_categories": [
+    {
+      "id": "pcat_electronics",
+      "handle": "electronics",
+      "name": "Electronics & Audio",
+      "description": "",
+      "rank": 1,
+      "parent_category_id": null,
+      "metadata": { "image": "http://localhost:9000/static/category-electronics.svg", "image_version": "a1" },
+      "category_children": [
+        {
+          "id": "pcat_wearables",
+          "handle": "wearables",
+          "name": "Wearables",
+          "description": "Watches and fitness bands.",
+          "rank": 1,
+          "parent_category_id": "pcat_electronics",
+          "metadata": { "image": "http://localhost:9000/static/category-wearables.svg" },
+          "category_children": []
+        },
+        {
+          "id": "pcat_audio",
+          "handle": "audio",
+          "name": "Headphones & Speakers",
+          "description": null,
+          "rank": 0,
+          "parent_category_id": "pcat_electronics",
+          "metadata": null,
+          "category_children": []
+        }
+      ]
+    },
+    {
+      "id": "pcat_audio",
+      "handle": "audio",
+      "name": "Headphones & Speakers",
+      "description": null,
+      "rank": 0,
+      "parent_category_id": "pcat_electronics",
+      "metadata": null,
+      "category_children": []
+    },
+    {
+      "id": "pcat_mobiles_tablets",
+      "handle": "mobiles-tablets",
+      "name": "Mobiles & Tablets",
+      "description": "Phones, tablets and the cables to charge them.",
+      "rank": 0,
+      "parent_category_id": null,
+      "metadata": { "image": "http://localhost:9000/static/category-mobiles-tablets.svg" },
+      "category_children": [
+        {
+          "id": "pcat_tablets",
+          "handle": "tablets",
+          "name": "Tablets",
+          "description": null,
+          "rank": 1,
+          "parent_category_id": "pcat_mobiles_tablets",
+          "metadata": {},
+          "category_children": []
+        },
+        {
+          "id": "pcat_smartphones",
+          "handle": "smartphones",
+          "name": "Smartphones",
+          "description": null,
+          "rank": 0,
+          "parent_category_id": "pcat_mobiles_tablets",
+          "metadata": { "image": "http://localhost:9000/static/category-smartphones.svg" },
+          "category_children": []
+        }
+      ]
+    }
+  ],
+  "count": 3,
+  "offset": 0,
+  "limit": 100
+}
