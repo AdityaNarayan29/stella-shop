@@ -1,0 +1,10 @@
+{
+  "request": "GET /store/products/{id} (unknown product id)",
+  "origin": "Derived from Medusa 2.23.1 source: utils modules-sdk/medusa-internal-service.js throws MedusaError NOT_FOUND '<Model> with id: <id> was not found' (404).",
+  "status": 404,
+  "statusText": "Not Found",
+  "body": {
+    "type": "not_found",
+    "message": "Product with id: prod_01JZ0000000000000000000000 was not found"
+  }
+}

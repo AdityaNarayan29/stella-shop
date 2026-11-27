@@ -1,0 +1,11 @@
+{
+  "request": "Any route (unhandled exception in the backend)",
+  "origin": "Derived from Medusa 2.23.1 source: framework http/middlewares/error-handler.js default branch replaces the body with code/type 'unknown_error' and 'An unknown error occurred.' (500).",
+  "status": 500,
+  "statusText": "Internal Server Error",
+  "body": {
+    "code": "unknown_error",
+    "type": "unknown_error",
+    "message": "An unknown error occurred."
+  }
+}

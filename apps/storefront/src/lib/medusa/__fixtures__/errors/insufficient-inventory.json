@@ -1,0 +1,11 @@
+{
+  "request": "POST /store/carts/{id}/line-items (quantity above stock)",
+  "origin": "Derived from Medusa 2.23.1 source: core-flows cart/steps/confirm-inventory.js throws MedusaError NOT_ALLOWED with code insufficient_inventory; error-handler maps NOT_ALLOWED to 400.",
+  "status": 400,
+  "statusText": "Bad Request",
+  "body": {
+    "code": "insufficient_inventory",
+    "type": "not_allowed",
+    "message": "Some variant does not have the required inventory"
+  }
+}

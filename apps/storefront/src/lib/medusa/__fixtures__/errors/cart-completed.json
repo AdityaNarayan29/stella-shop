@@ -1,0 +1,10 @@
+{
+  "request": "POST /store/carts/{id}/line-items (cart already turned into an order)",
+  "origin": "Derived from Medusa 2.23.1 source: core-flows cart/steps/validate-cart.js throws MedusaError INVALID_DATA 'Cart <id> is already completed.' (400).",
+  "status": 400,
+  "statusText": "Bad Request",
+  "body": {
+    "type": "invalid_data",
+    "message": "Cart cart_01JZ0000000000000000000000 is already completed."
+  }
+}
