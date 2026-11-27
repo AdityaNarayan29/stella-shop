@@ -1,0 +1,20 @@
+packages:
+  - apps/*
+  - contracts
+  - "!apps/backend/.medusa/**"
+
+# pnpm >= 10 blocks dependency build scripts by default (pnpm 11 key: allowBuilds, formerly
+# onlyBuiltDependencies). true = may run its install script, false = reviewed and not needed.
+allowBuilds:
+  # SWC native binary: Medusa CLI, @swc/jest
+  "@swc/core": true
+  # Vite (Medusa admin build), tsup (contracts), Vitest
+  esbuild: true
+  # Native file watcher used by medusa develop / Next dev; falls back to building from source
+  "@parcel/watcher": true
+  # Native msgpack extension (Redis workflow engine / BullMQ)
+  msgpackr-extract: true
+  # Only sends install telemetry
+  "@medusajs/telemetry": false
+  # Only prints a message; no build step needed
+  protobufjs: false

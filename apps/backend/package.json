@@ -1,0 +1,45 @@
+{
+  "name": "@stella-shop/backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stella Shop Medusa v2 backend",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "dotenv -e ../../.env -e ../../.env.example -- medusa develop",
+    "build": "dotenv -e ../../.env -e ../../.env.example -- medusa build",
+    "start": "dotenv -e ../../.env -- medusa start",
+    "migrate": "dotenv -e ../../.env -e ../../.env.example -- medusa db:migrate",
+    "seed": "dotenv -e ../../.env -e ../../.env.example -- medusa exec ./src/scripts/seed.ts",
+    "create-admin": "dotenv -e ../../.env -e ../../.env.example -- sh -c 'medusa user -e \"$MEDUSA_ADMIN_EMAIL\" -p \"$MEDUSA_ADMIN_PASSWORD\"'",
+    "test:unit": "TEST_TYPE=unit dotenv -e ../../.env -e ../../.env.example -- jest src --passWithNoTests",
+    "test:integration": "TEST_TYPE=integration:http dotenv -e ../../.env -e ../../.env.example -- jest integration-tests --passWithNoTests --runInBand --forceExit",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.23.1",
+    "@medusajs/cli": "2.23.1",
+    "@medusajs/framework": "2.23.1",
+    "@medusajs/js-sdk": "2.23.1",
+    "@medusajs/medusa": "2.23.1",
+    "@stella-shop/contracts": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.23.1",
+    "@swc/core": "1.16.22",
+    "@swc/jest": "0.2.39",
+    "@types/jest": "30.0.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "dotenv-cli": "11.1.0",
+    "jest": "30.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  }
+}

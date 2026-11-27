@@ -1,13 +1,28 @@
+# Env: only .env.example is committed
 .env
 .env.*
 !.env.example
+
+# Dependencies and tool output
 node_modules/
 .venv/
 __pycache__/
 dist/
 build/
 coverage/
-playwright-report/
+.next/
+.medusa/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local runtime state (dev publishable key, uploads)
+.stella/
+apps/backend/static/
+
+# Test output
 test-results/
+playwright-report/
+blob-report/
+
 .DS_Store
 .claude/settings.local.json
