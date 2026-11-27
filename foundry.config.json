@@ -1,0 +1,25 @@
+{
+  "product": "stella-shop",
+  "clickup": {
+    "workspace_id": "90182950320",
+    "space_id": "901812348112",
+    "space_name": "",
+    "folder_id": "",
+    "epics_list_id": ""
+  },
+  "github": {
+    "repo": ""
+  },
+  "limits": {
+    "max_pr_lines": 800,
+    "strict_merge": false,
+    "agents_per_core": 1.5,
+    "ram_per_agent_gb": 1.5,
+    "reserve_ram_gb": 6,
+    "max_agents": null
+  },
+  "foundry_version": "0.1.0",
+  "integrations": {
+    "xtruct": "auto"
+  }
+}

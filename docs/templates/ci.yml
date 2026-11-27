@@ -1,0 +1,22 @@
+# Foundation copies this to .github/workflows/ci.yml and fills in the toolchain steps.
+# Keep the job name "ci": branch protection and the merge gate depend on it.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # Toolchain setup for the chosen stack, e.g.:
+      # - uses: pnpm/action-setup@v4
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: 22, cache: pnpm }
+      # - uses: astral-sh/setup-uv@v5
+      # Services (Postgres, Redis) via `services:` if tests need them.
+      - run: make setup
+      - run: make ci
