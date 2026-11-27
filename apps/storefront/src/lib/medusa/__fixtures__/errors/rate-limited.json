@@ -1,0 +1,10 @@
+{
+  "request": "POST /auth/customer/emailpass (too many attempts from one client IP)",
+  "origin": "Hand-written: the auth rate limiter is a Stella Shop backend middleware that does not exist yet. Only the 429 status is load-bearing for ERROR_MAPPING; the body shape follows Medusa's { type, message }.",
+  "status": 429,
+  "statusText": "Too Many Requests",
+  "body": {
+    "type": "not_allowed",
+    "message": "Too many requests, please try again later."
+  }
+}

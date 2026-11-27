@@ -1,0 +1,9 @@
+{
+  "request": "GET /store/customers/me (missing or expired bearer token)",
+  "origin": "Derived from Medusa 2.23.1 source: framework http/middlewares/authenticate-middleware.js answers 401 { message: 'Unauthorized' } with no type.",
+  "status": 401,
+  "statusText": "Unauthorized",
+  "body": {
+    "message": "Unauthorized"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "request": "POST /store/customers (an account with this email already exists)",
+  "origin": "Derived from Medusa 2.23.1 source: utils dal/mikro-orm/db-error-mapper.js turns the unique violation into MedusaError INVALID_DATA '<Table> with <key>: <value>, ..., already exists.' (400).",
+  "status": 400,
+  "statusText": "Bad Request",
+  "body": {
+    "type": "invalid_data",
+    "message": "Customer with email: shopper@stella.test, has_account: true, already exists."
+  }
+}

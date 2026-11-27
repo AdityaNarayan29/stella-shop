@@ -1,0 +1,10 @@
+{
+  "request": "POST /store/carts/{id} (body fails the route's zod validator)",
+  "origin": "Derived from Medusa 2.23.1 source: framework zod/zod-helpers.js zodValidator throws MedusaError INVALID_DATA 'Invalid request: <issues>' (400).",
+  "status": 400,
+  "statusText": "Bad Request",
+  "body": {
+    "type": "invalid_data",
+    "message": "Invalid request: Field 'email' is required"
+  }
+}

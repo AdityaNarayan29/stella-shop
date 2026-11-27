@@ -1,0 +1,10 @@
+{
+  "request": "GET /store/carts/{id} (unknown or deleted cart id)",
+  "origin": "Derived from Medusa 2.23.1 source: api/store/carts/helpers.js refetchCart throws MedusaError NOT_FOUND \"Cart with id '<id>' not found\" (404).",
+  "status": 404,
+  "statusText": "Not Found",
+  "body": {
+    "type": "not_found",
+    "message": "Cart with id 'cart_01JZ0000000000000000000000' not found"
+  }
+}

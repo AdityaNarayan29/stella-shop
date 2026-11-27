@@ -1,0 +1,17 @@
+{
+  "request": "POST /store/carts/{id}/complete (payment session not authorised)",
+  "origin": "Derived from Medusa 2.23.1 source: core-flows payment/steps/authorize-payment-session.js throws PAYMENT_AUTHORIZATION_ERROR 'Payment authorization failed'; api/store/carts/[id]/complete/route.js catches payment errors and answers HTTP 200 with { type: 'cart', cart, error }. The cart is trimmed to its id.",
+  "status": 200,
+  "statusText": "OK",
+  "body": {
+    "type": "cart",
+    "cart": {
+      "id": "cart_01JZ0000000000000000000000"
+    },
+    "error": {
+      "message": "Payment authorization failed",
+      "name": "Error",
+      "type": "payment_authorization_error"
+    }
+  }
+}

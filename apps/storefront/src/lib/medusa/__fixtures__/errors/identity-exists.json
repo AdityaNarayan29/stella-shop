@@ -1,0 +1,10 @@
+{
+  "request": "POST /auth/customer/emailpass/register (email already registered)",
+  "origin": "Derived from Medusa 2.23.1 source: auth-emailpass register() returns 'Identity with email already exists'; api/auth/[actor_type]/[auth_provider]/register/route.js throws MedusaError UNAUTHORIZED (401), not 400 invalid_data as ERROR_MAPPING row 4 assumes.",
+  "status": 401,
+  "statusText": "Unauthorized",
+  "body": {
+    "type": "unauthorized",
+    "message": "Identity with email already exists"
+  }
+}
