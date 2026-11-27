@@ -7,9 +7,12 @@ import type { ProductCard } from './domain';
 export const CATALOG_SORTS = ['featured', 'newest', 'price_asc', 'price_desc', 'name_asc'] as const;
 export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
+/** The storefront always uses the default (24) on listing pages; 12 is used by home rows / related products. */
 export const CATALOG_PAGE_SIZES = [12, 24, 48] as const;
 export type CatalogPageSize = (typeof CATALOG_PAGE_SIZES)[number];
 export const CATALOG_DEFAULT_PAGE_SIZE: CatalogPageSize = 24;
+/** Safety cap: the route loads at most this many products per request (whole catalog is ~170). */
+export const CATALOG_SCAN_CAP = 1000;
 export const CATALOG_MAX_QUERY_LENGTH = 100;
 export const CATALOG_MAX_BRANDS = 20;
 
@@ -35,7 +38,7 @@ export interface CatalogQuery {
   on_sale?: boolean;
   /** Exclude one product (used for "related products"). */
   exclude_id?: string;
-  /** Default 'featured'. featured = metadata.sort_rank asc then created_at desc. */
+  /** Default 'featured'. featured = metadata.sort_rank asc, then metadata.released desc, then id. */
   sort?: CatalogSort;
   /** 1-based, default 1. A page beyond the last returns an empty `products` array with correct totals. */
   page?: number;
@@ -72,7 +75,7 @@ export interface CatalogResponse {
   category: { id: string; handle: string; name: string; parent_handle: string | null } | null;
 }
 
-/** Medusa error body for 400/404. */
+/** Medusa error body for 400/404 (and every Store API error). See ERROR_MAPPING in storefront-data.ts. */
 export interface MedusaErrorBody {
   type: 'invalid_data' | 'not_found' | 'unexpected_state' | 'unauthorized' | string;
   message: string;

@@ -53,9 +53,11 @@ paths:
               schema: { $ref: '#/components/schemas/MedusaError' }
       x-behaviour:
         - Only published products in the publishable key's sales channel.
-        - "Sort ties: featured → sort_rank asc, created_at desc, id asc; newest → created_at desc, id asc; price_* → price asc/desc then title asc; name_asc → title (en, case-insensitive) then id."
+        - "Sort ties: featured → sort_rank asc, released desc, id asc; newest → metadata.released desc, id asc; price_* → price asc/desc then title asc; name_asc → title (en, case-insensitive) then id."
         - Facets follow CatalogFacets docs in contracts/src/catalog.ts.
-        - "Hard cap: scans at most 1000 products; logs a warning above that."
+        - "Loads at most CATALOG_SCAN_CAP (1000) products per request."
+        - "Implementation mechanics: see docs/ARCHITECTURE.md → Catalog route algorithm (sales channel from req.publishable_key_context, getVariantAvailability for stock, QueryContext for calculated_price, q/brand/price/stock/sale applied in memory)."
+        - "The storefront never sends invalid params: it sanitises them first (PRD F2). 400 here means a storefront bug."
 components:
   securitySchemes:
     publishableKey:
@@ -71,7 +73,7 @@ components:
         currency_code: { type: string, const: aed }
     ProductCard:
       type: object
-      required: [id, handle, title, subtitle, brand, thumbnail, price, original_price, on_sale, discount_percent, in_stock, variant_count, default_variant_id, category_handle, created_at]
+      required: [id, handle, title, subtitle, brand, thumbnail, price, original_price, on_sale, discount_percent, in_stock, variant_count, default_variant_id, category_handle, released]
       properties:
         id: { type: string }
         handle: { type: string }
@@ -87,7 +89,7 @@ components:
         variant_count: { type: integer, minimum: 1 }
         default_variant_id: { type: [string, 'null'] }
         category_handle: { type: [string, 'null'] }
-        created_at: { type: string, format: date-time }
+        released: { type: string, format: date, description: metadata.released }
     FacetValue:
       type: object
       required: [value, label, count]
@@ -144,23 +146,24 @@ x-medusa-store-endpoints:
     - GET /store/products?handle=<handle>&region_id=<id>&fields=*variants.calculated_price,+variants.inventory_quantity,*variants.options,*options,*images,*categories,+metadata
   cart:
     - POST /store/carts {region_id}
-    - GET /store/carts/{id}
+    - GET /store/carts/{id}?fields=+items.variant.product.status   # totals: item_total, shipping_total, tax_total, total
+    - GET /store/products?id[]=..&fields=id,status,variants.id,+variants.inventory_quantity   # line stock for getCart / addToCart
     - POST /store/carts/{id} {email, shipping_address, billing_address}
     - POST /store/carts/{id}/line-items {variant_id, quantity}
     - POST /store/carts/{id}/line-items/{line_id} {quantity}
     - DELETE /store/carts/{id}/line-items/{line_id}
     - POST /store/carts/{id}/customer (auth) # transfer cart on login
-    - GET /store/shipping-options?cart_id=<id>
+    - GET /store/shipping-options?cart_id=<id>   # name, type.{label,description,code}, calculated_price
     - POST /store/carts/{id}/shipping-methods {option_id}
     - GET /store/payment-providers?region_id=<id>
     - POST /store/payment-collections {cart_id}
     - POST /store/payment-collections/{id}/payment-sessions {provider_id}
     - POST /store/carts/{id}/complete
   orders:
-    - GET /store/orders/{id}
+    - GET /store/orders/{id}   # NO auth in Medusa 2.23: storefront must gate it (_stella_last_order cookie or owner)
     - GET /store/orders?limit=10&offset=..&order=-created_at (auth)
   auth:
-    - POST /auth/customer/emailpass {email, password} -> {token}
+    - POST /auth/customer/emailpass {email, password} -> {token}   # rate limited by our backend middleware (429)
     - POST /auth/customer/emailpass/register {email, password} -> {token}
     - POST /store/customers (Bearer registration token) {email, first_name, last_name, phone}
     - GET /store/customers/me (auth)

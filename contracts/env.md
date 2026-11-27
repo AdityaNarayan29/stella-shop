@@ -1,7 +1,19 @@
 # Environment variables contract
 
-Foundation copies this into the root `.env.example` (single file, both apps read it; `make` exports it). Agents
-never read or write real `.env` files. Defaults below are for local development only.
+Foundation copies this into the root `.env.example`. Agents never read or write real `.env` files. Defaults below
+are for local development only.
+
+## How env is loaded (every runner, not just `make`)
+
+- One root `.env.example` (committed) and an optional root `.env` (the founder's, gitignored).
+- Every package script that runs an app or tests loads both through **dotenv-cli**, real env first:
+  `dotenv -e ../../.env -e ../../.env.example -- <command>`. dotenv never overrides variables that are already
+  set, so real environment variables (CI, Vercel, Docker) win, then `.env`, then the defaults in `.env.example`.
+  This covers `pnpm --filter … dev`, Playwright's `webServer`, Jest, Vitest and `medusa exec`.
+- Vercel and the Docker image get real env vars only; they never read the example file in production
+  (`NODE_ENV=production` scripts do not pass `.env.example`).
+- Paths such as `.stella/dev-publishable-key` are resolved from a repo-root constant (`REPO_ROOT`, found by walking
+  up to `pnpm-workspace.yaml`), never from `process.cwd()`.
 
 ## Shared / tooling
 
@@ -26,30 +38,35 @@ never read or write real `.env` files. Defaults below are for local development 
 |---|---|---|
 | `DATABASE_URL` | `postgres://stella:stella@localhost:5442/stella_shop` | |
 | `REDIS_URL` | `redis://localhost:6390` | event bus, workflow engine |
-| `CACHE_REDIS_URL` | `redis://localhost:6390` | caching-redis provider |
 | `LOCKING_REDIS_URL` | `redis://localhost:6390` | locking-redis provider |
 | `JWT_SECRET` | `dev-jwt-secret-change-me` | required non-default in production |
+| `JWT_EXPIRES_IN` | `7d` | `projectConfig.http.jwtExpiresIn` (Medusa's default is `1d`). Must equal `COOKIES.jwt.maxAgeSeconds` (7 days); change both together |
 | `COOKIE_SECRET` | `dev-cookie-secret-change-me` | required non-default in production |
 | `STORE_CORS` | `http://localhost:3100` | |
 | `ADMIN_CORS` | `http://localhost:9000` | |
 | `AUTH_CORS` | `http://localhost:3100,http://localhost:9000` | |
-| `MEDUSA_BACKEND_URL` | `http://localhost:9000` | absolute URLs for images and the admin build |
+| `MEDUSA_BACKEND_URL` | `http://localhost:9000` | the backend's own public URL (admin build) |
+| `MEDIA_BASE_URL` | `http://localhost:9000/static` | public base URL the `file-local` provider writes into uploaded file URLs (`backend_url` option). Production uses the S3 provider's public URL instead |
+| `AUTH_RATE_LIMIT_MAX` | `10` | attempts per window per client IP on `/auth/customer/emailpass*` (Redis). `make e2e` and CI E2E set `1000` |
+| `AUTH_RATE_LIMIT_WINDOW_SECONDS` | `600` | |
+| `STOREFRONT_PROXY_SECRET` | `dev-proxy-secret-change-me` | shared with the storefront; only requests carrying it may set `x-stella-client-ip` for rate limiting |
 | `MEDUSA_WORKER_MODE` | `shared` | `server` / `worker` in production |
 | `DISABLE_MEDUSA_ADMIN` | `false` | |
 | `PORT` | `9000` | |
 | `MEDUSA_ADMIN_EMAIL` | `admin@stella.shop.test` | created by `make setup` |
 | `MEDUSA_ADMIN_PASSWORD` | `stella-admin-dev` | dev only |
-| `SEED_MODE` | `full` | `minimal` = fixtures only (CI integration tests may use it) |
+| `SEED_MODE` | `full` | `minimal` = fixtures only (fast local reset). `make setup`, `make e2e` and CI use `full` |
 
 ## Storefront (`apps/storefront`, read only in `src/lib/env.ts`, all server-only)
 
 | Variable | Default | Notes |
 |---|---|---|
-| `MEDUSA_BACKEND_URL` | `http://localhost:9000` | server-to-server calls |
+| `MEDUSA_BACKEND_URL` | `http://localhost:9000` | server-to-server calls only (may be a private URL in production) |
 | `MEDUSA_PUBLISHABLE_KEY` | *(empty)* | empty in dev → read `.stella/dev-publishable-key`; required in production |
 | `STOREFRONT_URL` | `http://localhost:3100` | canonical URLs, sitemap, OG |
 | `PORT` | `3100` | `next dev -p` / `next start -p` |
-| `MEDIA_HOSTS` | `localhost:9000` | comma list for `next/image` `remotePatterns` |
+| `MEDIA_HOSTS` | `localhost:9000` | comma list of public image hosts: `next/image` `remotePatterns` and CSP `img-src` |
+| `STOREFRONT_PROXY_SECRET` | `dev-proxy-secret-change-me` | sent with the client IP (`x-stella-client-ip`) on auth calls |
 
 ## E2E
 
@@ -57,3 +74,4 @@ never read or write real `.env` files. Defaults below are for local development 
 |---|---|
 | `E2E_BASE_URL` | `http://localhost:3100` |
 | `E2E_BACKEND_URL` | `http://localhost:9000` |
+| `MEDUSA_ADMIN_EMAIL` / `MEDUSA_ADMIN_PASSWORD` | as above; used by the E2E `adminApi` helper (stock and price changes) |

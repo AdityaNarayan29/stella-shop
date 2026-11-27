@@ -69,7 +69,8 @@ export interface ProductCard {
   default_variant_id: string | null;
   /** Handle of the leaf category the product belongs to. */
   category_handle: string | null;
-  created_at: string;
+  /** ISO date YYYY-MM-DD from metadata.released; the "newest" sort key. */
+  released: string;
 }
 
 export interface ProductOption {
@@ -89,7 +90,11 @@ export interface ProductVariant {
   on_sale: boolean;
   discount_percent: number | null;
   in_stock: boolean;
-  /** Max purchasable quantity for one add: min(10, available stock) or 10 when stock is not managed. 0 if OOS. */
+  /**
+   * min(10, available stock), or 10 when stock is not managed; 0 if OOS. This is the cap for the whole bag line:
+   * quantity already in the bag + quantity added must be ≤ max_quantity (enforced by addToCart).
+   * Source: variants.inventory_quantity from GET /store/products (+variants.inventory_quantity).
+   */
   max_quantity: number;
 }
 
@@ -162,16 +167,30 @@ export interface LineItemView {
   quantity: number;
   unit_price: Money;
   original_unit_price: Money | null; // when on sale
-  total: Money; // line total incl. VAT
-  /** Max quantity allowed for this line (stock-aware, ≤ 10). */
+  total: Money; // line total incl. VAT  ← Medusa line item `total`
+  /**
+   * min(10, available stock) for this variant, or 10 when not managed. getCart fetches stock with ONE call:
+   * GET /store/products?id[]=<line product ids>&fields=variants.id,+variants.inventory_quantity,status
+   * (cart line items carry no stock). May be below `quantity` when stock dropped.
+   */
   max_quantity: number;
+  /**
+   * Problem that blocks checkout (PRD F5), null when the line is fine:
+   * out_of_stock = available stock 0; exceeds_stock = quantity > available; unavailable = product not published /
+   * not in the sales channel any more.
+   */
+  issue: LineItemIssue | null;
 }
+
+export type LineItemIssue = 'out_of_stock' | 'exceeds_stock' | 'unavailable';
 
 export interface ShippingOptionView {
   id: string;
   name: string; // "Standard delivery"
-  description: string; // "2–4 days"
-  price: Money;
+  description: string; // "2–4 days"  ← Store API `type.description`
+  /** "standard" | "express"  ← Store API `type.code` */
+  code: string;
+  price: Money; // ← `calculated_price.calculated_amount` (or `amount` for flat options)
 }
 
 export interface PaymentProviderView {
@@ -179,12 +198,20 @@ export interface PaymentProviderView {
   label: string; // "Pay on delivery (test)"
 }
 
+/**
+ * Cart/order totals. Exact Medusa source field for each (Medusa's *_subtotal fields are TAX-EXCLUSIVE; never map
+ * them here). Mapper test: Halo Buds Pro alone → item_subtotal 279.20 (not 265.90).
+ */
 export interface Totals {
-  item_subtotal: Money; // sum of lines, VAT incl.
+  /** Sum of lines, VAT incl.  ← cart/order `item_total` (NOT `item_subtotal`). */
+  item_subtotal: Money;
+  /** ← `shipping_total` (VAT incl.). */
   shipping_total: Money;
+  /** ← `discount_total`. Always 0 in MVP (no promotions). */
   discount_total: Money;
-  /** VAT included in total (informational, prices are tax-inclusive). */
+  /** VAT included in total (informational)  ← `tax_total`. */
   tax_total: Money;
+  /** ← `total`. */
   total: Money;
 }
 
@@ -204,8 +231,15 @@ export interface CartView {
   shipping_method: { shipping_option_id: string; name: string; price: Money } | null;
   /** Provider id of the active payment session, if initialised. */
   payment_provider_id: string | null;
-  /** First checkout step whose data is missing; 'review' when everything is set. */
+  /**
+   * First checkout step whose data is missing or no longer valid; 'review' when everything is set.
+   * Rules: contact ← no email; address ← no shipping_address; delivery ← no shipping method, or the method's option
+   * is not in the current shipping options; payment ← no session for payment_provider_id, or the session amount ≠
+   * totals.total (totals changed since it was created); otherwise review.
+   */
   next_step: CheckoutStep;
+  /** True when any line has an `issue`; checkout is blocked (PRD F5/F6). */
+  has_issues: boolean;
 }
 
 export type OrderStatus = 'pending' | 'completed' | 'canceled' | 'requires_action' | 'archived' | 'draft';

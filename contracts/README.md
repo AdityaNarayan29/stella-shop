@@ -15,5 +15,8 @@ Tasks build against these; changes need the architect and the founder.
 | `db-schema.md` | Medusa-owned schema + our metadata/field conventions | backend |
 | `env.md` | Every environment variable with dev defaults | everyone |
 
-This folder is the workspace package `@stella-shop/contracts` (TypeScript source, no build step). Import from
-`@stella-shop/contracts`.
+This folder is the workspace package `@stella-shop/contracts`. It is **built** with tsup to `dist/` (ESM + CJS +
+`.d.ts`) because the backend needs its runtime constants (`SEED_COMMERCE`, `CATALOG_SORTS`, …) after `medusa build`,
+which emits CommonJS and does not transpile workspace TypeScript. `make setup`, CI and the backend Dockerfile run
+`pnpm --filter @stella-shop/contracts build` first. Import only from `@stella-shop/contracts` (one entry point);
+`dist/` is gitignored.
