@@ -667,15 +667,19 @@ describe('checkCatalog', () => {
 });
 
 describe('full-mode wiring', () => {
-  it('has one (empty for now) product file per top-level category', () => {
+  // These hold whatever the category files contain, so each E3 category task can fill its own file.
+  it('has exactly one product file per top-level category', () => {
     expect(Object.keys(CATEGORY_PRODUCTS).sort()).toEqual([...TOP_LEVEL_HANDLES].sort());
     for (const handle of TOP_LEVEL_HANDLES) {
-      expect(CATEGORY_PRODUCTS[handle]).toEqual([]);
+      expect(Array.isArray(CATEGORY_PRODUCTS[handle])).toBe(true);
     }
   });
 
-  it('still seeds exactly the fixtures in full mode while the files are empty', () => {
-    expect(catalogForMode('full').products).toEqual(FIXTURES);
+  it('seeds the fixtures then every category file in rank order in full mode, and only the fixtures in minimal', () => {
+    expect(catalogForMode('full').products).toEqual([
+      ...FIXTURES,
+      ...TOP_LEVEL_HANDLES.flatMap((handle) => CATEGORY_PRODUCTS[handle]),
+    ]);
     expect(catalogForMode('minimal').products).toBe(FIXTURES);
   });
 });
