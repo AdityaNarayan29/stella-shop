@@ -1,0 +1,61 @@
+{
+  "order": {
+    "id": "order_01M8FW16YM89EEJ09NTM18EW9V",
+    "display_id": 3,
+    "created_at": "2026-11-28T01:24:06.229Z",
+    "status": "pending",
+    "fulfillment_status": "not_fulfilled",
+    "email": "e2e+fixture@stella.test",
+    "customer_id": "cus_01M8FW169HSTBHXAGVQKTZTM8T",
+    "currency_code": "aed",
+    "item_total": 32,
+    "shipping_total": 20,
+    "discount_total": 0,
+    "tax_total": 2.4761904761904763,
+    "total": 52,
+    "items": [
+      {
+        "id": "ordli_01M8FW16YN73JT9Z9PWG3BP8QP",
+        "product_id": "prod_01M8FVY2W60QNBM2ZA3JG6TDM4",
+        "product_handle": "date-pistachio-granola",
+        "product_title": "Date & Pistachio Granola 500 g",
+        "variant_id": "variant_01M8FVY2XEB3YRN58QRKDK7SH3",
+        "variant_title": "Date & Pistachio Granola 500 g",
+        "thumbnail": "http://localhost:9000/static/1795828943747-product-date-pistachio-granola-1.svg",
+        "quantity": 1,
+        "unit_price": 32,
+        "compare_at_unit_price": null,
+        "total": 32
+      }
+    ],
+    "shipping_address": {
+      "id": "ordaddr_01M8FW16YKPE1WRKQ10XY93JCK",
+      "first_name": "Layla",
+      "last_name": "Haddad",
+      "phone": "+971501234567",
+      "address_1": "Villa 12, Street 4",
+      "address_2": null,
+      "city": "Dubai",
+      "province": "Dubai",
+      "country_code": "ae",
+      "postal_code": ""
+    },
+    "shipping_methods": [
+      {
+        "name": "Standard delivery",
+        "amount": 20,
+        "total": 20
+      }
+    ],
+    "payment_collections": [
+      {
+        "payments": [
+          {
+            "id": "pay_01M8FW171BNBEBRM80EQY6DBCM",
+            "provider_id": "pp_system_default"
+          }
+        ]
+      }
+    ]
+  }
+}

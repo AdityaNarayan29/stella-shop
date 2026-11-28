@@ -1,0 +1,61 @@
+{
+  "order": {
+    "id": "order_01M8FW148F93YXKH4BMV035DR3",
+    "display_id": 1,
+    "created_at": "2026-11-28T01:24:03.475Z",
+    "status": "pending",
+    "fulfillment_status": "not_fulfilled",
+    "email": "e2e+fixture@stella.test",
+    "customer_id": "cus_01M8FW12P9EX4H5843N8B3W2SW",
+    "currency_code": "aed",
+    "item_total": 279.2,
+    "shipping_total": 20,
+    "discount_total": 0,
+    "tax_total": 14.247619047619047,
+    "total": 299.2,
+    "items": [
+      {
+        "id": "ordli_01M8FW148HPXZCC2AHGV5V8RV5",
+        "product_id": "prod_01M8FVY2ED59GCXKZKYB3RKR9P",
+        "product_handle": "halo-buds-pro",
+        "product_title": "Halo Buds Pro",
+        "variant_id": "variant_01M8FVY2FFMHZ1F130QJ495J5Y",
+        "variant_title": "Halo Buds Pro",
+        "thumbnail": "http://localhost:9000/static/1795828943305-product-halo-buds-pro-1.svg",
+        "quantity": 1,
+        "unit_price": 279.2,
+        "compare_at_unit_price": 349,
+        "total": 279.2
+      }
+    ],
+    "shipping_address": {
+      "id": "ordaddr_01M8FW148CFNJ3VV8GJXKEZYCD",
+      "first_name": "Layla",
+      "last_name": "Haddad",
+      "phone": "+971501234567",
+      "address_1": "Villa 12, Street 4",
+      "address_2": null,
+      "city": "Dubai",
+      "province": "Dubai",
+      "country_code": "ae",
+      "postal_code": ""
+    },
+    "shipping_methods": [
+      {
+        "name": "Standard delivery",
+        "amount": 20,
+        "total": 20
+      }
+    ],
+    "payment_collections": [
+      {
+        "payments": [
+          {
+            "id": "pay_01M8FW14DE2YEEKXBGMZ28ZYQ1",
+            "provider_id": "pp_system_default"
+          }
+        ]
+      }
+    ]
+  }
+}
