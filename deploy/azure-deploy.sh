@@ -95,7 +95,7 @@ ORIGINS="${API_URL}${STOREFRONT_URL:+,${STOREFRONT_URL}}"
 
 say "Building stella-api:$TAG (MEDUSA_BACKEND_URL=$API_URL)"
 git archive HEAD | tar -x -C "$WORK"
-az acr build -r "$ACR" -t "stella-api:$TAG" -f deploy/backend.Dockerfile \
+az acr build -r "$ACR" -t "stella-api:$TAG" -f "$WORK/deploy/backend.Dockerfile" \
   --build-arg "MEDUSA_BACKEND_URL=$API_URL" "$WORK" -o none
 ACR_SERVER="$(az acr show -g "$RG" -n "$ACR" --query loginServer -o tsv)"
 ACR_PASSWORD="$(az acr credential show -n "$ACR" --query 'passwords[0].value' -o tsv)"
