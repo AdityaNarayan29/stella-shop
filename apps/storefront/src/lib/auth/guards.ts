@@ -1,12 +1,22 @@
 import 'server-only';
 import { type CustomerView, routes } from '@stella-shop/contracts';
 import { redirect } from 'next/navigation';
+import { jwtFingerprint, withRejectedJwt } from '@/lib/auth/rejected-jwt';
 import { getCustomer } from '@/lib/data';
+import { getAuthToken } from '@/lib/medusa/cookies';
 
-/** For customer pages: returns the signed-in customer or redirects to sign in, coming back to `path` afterwards. */
+/**
+ * For customer pages: returns the signed-in customer or redirects to sign in, coming back to `path` afterwards.
+ * A token still in the cookie was rejected by the backend; the redirect carries its fingerprint so the proxy
+ * clears the cookie (Server Components cannot).
+ */
 export async function requireCustomer(path: string): Promise<CustomerView> {
   const customer = await getCustomer();
-  if (customer === null) redirect(routes.login(path));
+  if (customer === null) {
+    const location = routes.login(path);
+    const jwt = await getAuthToken();
+    redirect(jwt ? withRejectedJwt(location, await jwtFingerprint(jwt)) : location);
+  }
   return customer;
 }
 
