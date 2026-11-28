@@ -1,0 +1,59 @@
+{
+  "products": [
+    {
+      "id": "prod_01JD7XHALOBUDSPRO0000000AB",
+      "handle": "halo-buds-pro",
+      "title": "Halo Buds Pro",
+      "subtitle": "Wireless noise-cancelling earbuds",
+      "brand": "Halo Audio",
+      "thumbnail": "http://localhost:9000/static/halo-buds-pro-1.svg",
+      "price": { "amount": 279.2, "currency_code": "aed" },
+      "original_price": { "amount": 349, "currency_code": "aed" },
+      "on_sale": true,
+      "discount_percent": 20,
+      "in_stock": true,
+      "variant_count": 1,
+      "default_variant_id": "variant_01JD7XHALOBUDSPRO000000AB",
+      "category_handle": "audio",
+      "released": "2026-06-12"
+    },
+    {
+      "id": "prod_01JD7XPULSEFITWATCH0000AB",
+      "handle": "pulsewear-fit-watch",
+      "title": "Pulsewear Fit Watch",
+      "subtitle": null,
+      "brand": "Pulsewear",
+      "thumbnail": "http://localhost:9000/static/pulsewear-fit-watch-1.svg",
+      "price": { "amount": 799, "currency_code": "aed" },
+      "original_price": null,
+      "on_sale": false,
+      "discount_percent": null,
+      "in_stock": true,
+      "variant_count": 3,
+      "default_variant_id": null,
+      "category_handle": "wearables",
+      "released": "2026-06-04"
+    }
+  ],
+  "page": 1,
+  "page_size": 24,
+  "total": 2,
+  "total_pages": 1,
+  "facets": {
+    "brands": [
+      { "value": "Halo Audio", "label": "Halo Audio", "count": 1 },
+      { "value": "Pulsewear", "label": "Pulsewear", "count": 1 }
+    ],
+    "price": { "min": 279.2, "max": 799 },
+    "categories": [
+      { "value": "audio", "label": "Audio", "count": 1 },
+      { "value": "wearables", "label": "Wearables", "count": 1 }
+    ]
+  },
+  "category": {
+    "id": "pcat_electronics",
+    "handle": "electronics",
+    "name": "Electronics & Audio",
+    "parent_handle": null
+  }
+}
