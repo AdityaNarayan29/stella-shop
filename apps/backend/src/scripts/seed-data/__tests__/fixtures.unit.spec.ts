@@ -272,4 +272,18 @@ describe('catalogForMode', () => {
     expect(catalog.collections).toHaveLength(2);
     expect(catalog.salePriceList.prices).toHaveLength(3);
   });
+
+  // Exact full-mode contents are pinned in rules.unit.spec.ts; here full only has to be a superset of minimal.
+  it('full keeps the tree, collections, every fixture and the fixture sale prices, with counts >= minimal', () => {
+    const catalog = catalogForMode('full');
+    expect(catalog.categories).toHaveLength(8);
+    expect(catalog.collections).toHaveLength(2);
+    expect(catalog.products.length).toBeGreaterThanOrEqual(FIXTURES.length);
+    for (const fixture of FIXTURES) {
+      expect(catalog.products).toContain(fixture);
+    }
+    const fixtureSales = weekendDeals(FIXTURES).prices;
+    expect(catalog.salePriceList.prices.length).toBeGreaterThanOrEqual(fixtureSales.length);
+    expect(catalog.salePriceList.prices).toEqual(expect.arrayContaining(fixtureSales));
+  });
 });
