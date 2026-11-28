@@ -1,0 +1,310 @@
+{
+  "shipping_options": [
+    {
+      "id": "so_01M8FTWYKFD9G9CJV9YA3K6XV6",
+      "name": "Standard delivery",
+      "price_type": "flat",
+      "service_zone_id": "serzo_01M8FTWYJKBEAF0KRXY27F7CW8",
+      "shipping_profile_id": "sp_01M8FTWVR0MWN8H6W946T14Z4Z",
+      "provider_id": "manual_manual",
+      "data": null,
+      "type": {
+        "id": "sotype_01M8FTWYKFYP1VX1DVHKNE0BVY",
+        "label": "Standard",
+        "description": "2–4 days",
+        "code": "standard",
+        "created_at": "2026-11-28T01:04:18.031Z",
+        "updated_at": "2026-11-28T01:04:18.031Z",
+        "deleted_at": null
+      },
+      "service_zone": {
+        "fulfillment_set_id": "fuset_01M8FTWYJKSFR1FY2N46BWW260",
+        "id": "serzo_01M8FTWYJKBEAF0KRXY27F7CW8",
+        "fulfillment_set": {
+          "type": "shipping",
+          "id": "fuset_01M8FTWYJKSFR1FY2N46BWW260",
+          "location": {
+            "id": "sloc_01M8FTWYJ01MX1WYR2K63FYTSG",
+            "address": {
+              "id": "laddr_01M8FTWYJ0046MRAZDWS1AY5ZM",
+              "address_1": "Al Quoz Industrial Area 3",
+              "address_2": null,
+              "company": null,
+              "city": "Dubai",
+              "country_code": "AE",
+              "phone": null,
+              "province": null,
+              "postal_code": null,
+              "metadata": null,
+              "created_at": "2026-11-28T01:04:17.984Z",
+              "updated_at": "2026-11-28T01:04:17.984Z",
+              "deleted_at": null
+            }
+          }
+        }
+      },
+      "provider": {
+        "id": "manual_manual",
+        "is_enabled": true
+      },
+      "rules": [
+        {
+          "attribute": "enabled_in_store",
+          "value": "true",
+          "operator": "eq"
+        },
+        {
+          "attribute": "is_return",
+          "value": "false",
+          "operator": "eq"
+        }
+      ],
+      "calculated_price": {
+        "id": "pset_01M8FTWYKQFPSDHZM8GX86DMSN",
+        "is_calculated_price_price_list": false,
+        "is_calculated_price_tax_inclusive": true,
+        "calculated_amount": 20,
+        "raw_calculated_amount": {
+          "value": "20",
+          "precision": 20
+        },
+        "is_original_price_price_list": false,
+        "is_original_price_tax_inclusive": true,
+        "original_amount": 20,
+        "raw_original_amount": {
+          "value": "20",
+          "precision": 20
+        },
+        "currency_code": "aed",
+        "calculated_price": {
+          "id": "price_01M8FTWYKQ3YHYPQEWVPWS58X4",
+          "price_list_id": null,
+          "price_list_type": null,
+          "min_quantity": null,
+          "max_quantity": null
+        },
+        "original_price": {
+          "id": "price_01M8FTWYKQ3YHYPQEWVPWS58X4",
+          "price_list_id": null,
+          "price_list_type": null,
+          "min_quantity": null,
+          "max_quantity": null
+        }
+      },
+      "prices": [
+        {
+          "id": "price_01M8FTWYKQQSPA4XBFBSAJ8QPR",
+          "title": null,
+          "currency_code": "aed",
+          "rules_count": 0,
+          "price_set_id": "pset_01M8FTWYKQFPSDHZM8GX86DMSN",
+          "price_list_id": null,
+          "price_list": null,
+          "raw_amount": {
+            "value": "20",
+            "precision": 20
+          },
+          "raw_min_quantity": null,
+          "raw_max_quantity": null,
+          "created_at": "2026-11-28T01:04:18.039Z",
+          "updated_at": "2026-11-28T01:04:18.039Z",
+          "deleted_at": null,
+          "price_rules": [],
+          "amount": 20,
+          "min_quantity": null,
+          "max_quantity": null
+        },
+        {
+          "id": "price_01M8FTWYKQ3YHYPQEWVPWS58X4",
+          "title": null,
+          "currency_code": "aed",
+          "rules_count": 1,
+          "price_set_id": "pset_01M8FTWYKQFPSDHZM8GX86DMSN",
+          "price_list_id": null,
+          "price_list": null,
+          "raw_amount": {
+            "value": "20",
+            "precision": 20
+          },
+          "raw_min_quantity": null,
+          "raw_max_quantity": null,
+          "created_at": "2026-11-28T01:04:18.039Z",
+          "updated_at": "2026-11-28T01:04:18.039Z",
+          "deleted_at": null,
+          "price_rules": [
+            {
+              "id": "prule_01M8FTWYKQZYB2W71J7W9K2SB4",
+              "attribute": "region_id",
+              "value": "reg_01M8FTWYGC97JDFDS0BZES04X1",
+              "operator": "eq",
+              "priority": 0,
+              "price_id": "price_01M8FTWYKQ3YHYPQEWVPWS58X4",
+              "created_at": "2026-11-28T01:04:18.039Z",
+              "updated_at": "2026-11-28T01:04:18.039Z",
+              "deleted_at": null
+            }
+          ],
+          "amount": 20,
+          "min_quantity": null,
+          "max_quantity": null
+        }
+      ],
+      "amount": 20,
+      "is_tax_inclusive": true,
+      "insufficient_inventory": false
+    },
+    {
+      "id": "so_01M8FTWYMHPR0BP46QZCA7JN0Q",
+      "name": "Express delivery",
+      "price_type": "flat",
+      "service_zone_id": "serzo_01M8FTWYJKBEAF0KRXY27F7CW8",
+      "shipping_profile_id": "sp_01M8FTWVR0MWN8H6W946T14Z4Z",
+      "provider_id": "manual_manual",
+      "data": null,
+      "type": {
+        "id": "sotype_01M8FTWYMHFSCXCC4MRY8YJYPF",
+        "label": "Express",
+        "description": "Next day",
+        "code": "express",
+        "created_at": "2026-11-28T01:04:18.065Z",
+        "updated_at": "2026-11-28T01:04:18.065Z",
+        "deleted_at": null
+      },
+      "service_zone": {
+        "fulfillment_set_id": "fuset_01M8FTWYJKSFR1FY2N46BWW260",
+        "id": "serzo_01M8FTWYJKBEAF0KRXY27F7CW8",
+        "fulfillment_set": {
+          "type": "shipping",
+          "id": "fuset_01M8FTWYJKSFR1FY2N46BWW260",
+          "location": {
+            "id": "sloc_01M8FTWYJ01MX1WYR2K63FYTSG",
+            "address": {
+              "id": "laddr_01M8FTWYJ0046MRAZDWS1AY5ZM",
+              "address_1": "Al Quoz Industrial Area 3",
+              "address_2": null,
+              "company": null,
+              "city": "Dubai",
+              "country_code": "AE",
+              "phone": null,
+              "province": null,
+              "postal_code": null,
+              "metadata": null,
+              "created_at": "2026-11-28T01:04:17.984Z",
+              "updated_at": "2026-11-28T01:04:17.984Z",
+              "deleted_at": null
+            }
+          }
+        }
+      },
+      "provider": {
+        "id": "manual_manual",
+        "is_enabled": true
+      },
+      "rules": [
+        {
+          "attribute": "enabled_in_store",
+          "value": "true",
+          "operator": "eq"
+        },
+        {
+          "attribute": "is_return",
+          "value": "false",
+          "operator": "eq"
+        }
+      ],
+      "calculated_price": {
+        "id": "pset_01M8FTWYMQE11HFX3XVZNW619W",
+        "is_calculated_price_price_list": false,
+        "is_calculated_price_tax_inclusive": true,
+        "calculated_amount": 35,
+        "raw_calculated_amount": {
+          "value": "35",
+          "precision": 20
+        },
+        "is_original_price_price_list": false,
+        "is_original_price_tax_inclusive": true,
+        "original_amount": 35,
+        "raw_original_amount": {
+          "value": "35",
+          "precision": 20
+        },
+        "currency_code": "aed",
+        "calculated_price": {
+          "id": "price_01M8FTWYMQG5M23GB5V33BKXJ7",
+          "price_list_id": null,
+          "price_list_type": null,
+          "min_quantity": null,
+          "max_quantity": null
+        },
+        "original_price": {
+          "id": "price_01M8FTWYMQG5M23GB5V33BKXJ7",
+          "price_list_id": null,
+          "price_list_type": null,
+          "min_quantity": null,
+          "max_quantity": null
+        }
+      },
+      "prices": [
+        {
+          "id": "price_01M8FTWYMQT2CXYRDG2Z4B8613",
+          "title": null,
+          "currency_code": "aed",
+          "rules_count": 0,
+          "price_set_id": "pset_01M8FTWYMQE11HFX3XVZNW619W",
+          "price_list_id": null,
+          "price_list": null,
+          "raw_amount": {
+            "value": "35",
+            "precision": 20
+          },
+          "raw_min_quantity": null,
+          "raw_max_quantity": null,
+          "created_at": "2026-11-28T01:04:18.071Z",
+          "updated_at": "2026-11-28T01:04:18.071Z",
+          "deleted_at": null,
+          "price_rules": [],
+          "amount": 35,
+          "min_quantity": null,
+          "max_quantity": null
+        },
+        {
+          "id": "price_01M8FTWYMQG5M23GB5V33BKXJ7",
+          "title": null,
+          "currency_code": "aed",
+          "rules_count": 1,
+          "price_set_id": "pset_01M8FTWYMQE11HFX3XVZNW619W",
+          "price_list_id": null,
+          "price_list": null,
+          "raw_amount": {
+            "value": "35",
+            "precision": 20
+          },
+          "raw_min_quantity": null,
+          "raw_max_quantity": null,
+          "created_at": "2026-11-28T01:04:18.071Z",
+          "updated_at": "2026-11-28T01:04:18.071Z",
+          "deleted_at": null,
+          "price_rules": [
+            {
+              "id": "prule_01M8FTWYMQRSB5R4WMG07W0NSZ",
+              "attribute": "region_id",
+              "value": "reg_01M8FTWYGC97JDFDS0BZES04X1",
+              "operator": "eq",
+              "priority": 0,
+              "price_id": "price_01M8FTWYMQG5M23GB5V33BKXJ7",
+              "created_at": "2026-11-28T01:04:18.071Z",
+              "updated_at": "2026-11-28T01:04:18.071Z",
+              "deleted_at": null
+            }
+          ],
+          "amount": 35,
+          "min_quantity": null,
+          "max_quantity": null
+        }
+      ],
+      "amount": 35,
+      "is_tax_inclusive": true,
+      "insufficient_inventory": false
+    }
+  ]
+}
