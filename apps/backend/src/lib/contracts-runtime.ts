@@ -11,4 +11,12 @@ type Contracts = typeof import('@stella-shop/contracts', { with: { 'resolution-m
  */
 const contracts: Contracts = require('@stella-shop/contracts');
 
-export const { CATALOG_SORTS, SEED_COMMERCE } = contracts;
+export const {
+  CATALOG_SORTS,
+  CATALOG_PAGE_SIZES,
+  CATALOG_DEFAULT_PAGE_SIZE,
+  CATALOG_SCAN_CAP,
+  CATALOG_MAX_QUERY_LENGTH,
+  CATALOG_MAX_BRANDS,
+  SEED_COMMERCE,
+} = contracts;
