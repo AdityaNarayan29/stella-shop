@@ -6,7 +6,8 @@ import {
 } from '@medusajs/medusa/core-flows';
 import type { SeedCategory, SeedImageMotif, SeedPalette } from '../../seed-data/types';
 import { categorySvg, imageVersion } from '../../seed-images';
-import { uploadSvgs } from './upload';
+import { photoVersion, seedPhotos } from '../../seed-photos';
+import { uploadFiles, uploadSvgs } from './upload';
 
 interface CategoryPlan {
   handle: string;
@@ -50,6 +51,10 @@ function planTree(tree: readonly SeedCategory[]): CategoryPlan[] {
 }
 
 function categoryImageVersion(plan: CategoryPlan): string {
+  const photos = seedPhotos('category', plan.handle).slice(0, 1);
+  if (photos.length > 0) {
+    return photoVersion(photos);
+  }
   return imageVersion({ kind: 'category', handle: plan.handle, palette: plan.palette, motifs: plan.motifs });
 }
 
@@ -82,8 +87,13 @@ export async function seedCategories(
     const currentMeta = current?.metadata ?? {};
     let image = typeof currentMeta.image === 'string' ? currentMeta.image : undefined;
     if (!image || currentMeta.image_version !== version) {
-      const svg = categorySvg({ handle: plan.handle, palette: plan.palette, motifs: plan.motifs });
-      [image] = await uploadSvgs(container, [{ filename: `category-${plan.handle}.svg`, svg }]);
+      const photos = seedPhotos('category', plan.handle).slice(0, 1);
+      if (photos.length > 0) {
+        [image] = await uploadFiles(container, photos);
+      } else {
+        const svg = categorySvg({ handle: plan.handle, palette: plan.palette, motifs: plan.motifs });
+        [image] = await uploadSvgs(container, [{ filename: `category-${plan.handle}.svg`, svg }]);
+      }
       uploads += 1;
     }
     const fields = {
