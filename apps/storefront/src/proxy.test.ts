@@ -2,6 +2,7 @@
 import { COOKIES } from '@stella-shop/contracts';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { jwtFingerprint, withRejectedJwt } from '@/lib/auth/rejected-jwt';
 import { config, proxy } from '@/proxy';
 
 const NOW_MS = 1_800_000_000_000;
@@ -42,8 +43,8 @@ describe('proxy', () => {
     ['/account', 'http://localhost:3100/account/login?next=%2Faccount'],
     ['/account/orders?page=2', 'http://localhost:3100/account/login?next=%2Faccount%2Forders%3Fpage%3D2'],
     ['/account/orders/order_1', 'http://localhost:3100/account/login?next=%2Faccount%2Forders%2Forder_1'],
-  ])('redirects %s without a jwt cookie to sign in', (path, location) => {
-    const response = proxy(request(path));
+  ])('redirects %s without a jwt cookie to sign in', async (path, location) => {
+    const response = await proxy(request(path));
     expect(response.status).toBe(307);
     expect(response.headers.get('location')).toBe(location);
     expect(response.headers.get('set-cookie')).toBeNull();
@@ -51,34 +52,60 @@ describe('proxy', () => {
 
   it.each(['/account/login', '/account/register', '/account/login?next=%2Faccount'])(
     'passes %s through with or without a cookie',
-    (path) => {
-      expectPassThrough(proxy(request(path)));
-      expectPassThrough(proxy(request(path, 'garbage')));
-      expectPassThrough(proxy(request(path, token({ actor_id: 'cus_1', exp: now + 60 }))));
+    async (path) => {
+      expectPassThrough(await proxy(request(path)));
+      expectPassThrough(await proxy(request(path, 'garbage')));
+      expectPassThrough(await proxy(request(path, token({ actor_id: 'cus_1', exp: now + 60 }))));
     },
   );
 
-  it('does not touch non-/account paths', () => {
-    expectPassThrough(proxy(request('/cart')));
-    expectPassThrough(proxy(request('/accounts')));
+  it('does not touch non-/account paths', async () => {
+    expectPassThrough(await proxy(request('/cart')));
+    expectPassThrough(await proxy(request('/accounts')));
   });
 
-  it('redirects a malformed jwt and deletes the cookie', () => {
-    const response = proxy(request('/account/orders', 'not.a.jwt'));
+  it('redirects a malformed jwt and deletes the cookie', async () => {
+    const response = await proxy(request('/account/orders', 'not.a.jwt'));
     expect(response.headers.get('location')).toBe(
       'http://localhost:3100/account/login?next=%2Faccount%2Forders',
     );
     expectJwtDeleted(response);
   });
 
-  it('redirects an expired jwt and deletes the cookie', () => {
-    const response = proxy(request('/account', token({ actor_id: 'cus_1', exp: now - 1 })));
+  it('redirects an expired jwt and deletes the cookie', async () => {
+    const response = await proxy(request('/account', token({ actor_id: 'cus_1', exp: now - 1 })));
     expect(response.headers.get('location')).toBe('http://localhost:3100/account/login?next=%2Faccount');
     expectJwtDeleted(response);
   });
 
-  it('passes a well-formed unexpired jwt through', () => {
-    expectPassThrough(proxy(request('/account/orders/order_1', token({ actor_id: 'cus_1', exp: now + 60 }))));
+  it('passes a well-formed unexpired jwt through', async () => {
+    expectPassThrough(
+      await proxy(request('/account/orders/order_1', token({ actor_id: 'cus_1', exp: now + 60 }))),
+    );
+  });
+
+  describe('a well-formed jwt the backend rejected (bad signature, #49)', () => {
+    const badSignature = token({ actor_id: 'cus_x', exp: 9_999_999_999 });
+
+    it('passes /account through: only the page sees the 401', async () => {
+      expectPassThrough(await proxy(request('/account', badSignature)));
+    });
+
+    it('clears the cookie on the sign-in redirect from requireCustomer and drops the marker', async () => {
+      const location = withRejectedJwt('/account/login?next=%2Faccount', await jwtFingerprint(badSignature));
+      const response = await proxy(request(location, badSignature));
+      expect(response.status).toBe(307);
+      expect(response.headers.get('location')).toBe('http://localhost:3100/account/login?next=%2Faccount');
+      expectJwtDeleted(response);
+    });
+
+    it('keeps the cookie when the marker belongs to another token, so a crafted link signs no one out', async () => {
+      const other = token({ actor_id: 'cus_y', exp: 9_999_999_999 });
+      const location = withRejectedJwt('/account/login?next=%2Faccount', await jwtFingerprint(other));
+      const response = await proxy(request(location, badSignature));
+      expect(response.headers.get('location')).toBe('http://localhost:3100/account/login?next=%2Faccount');
+      expect(response.headers.get('set-cookie')).toBeNull();
+    });
   });
 
   it('matches only /account paths', () => {
