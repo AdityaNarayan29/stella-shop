@@ -33,7 +33,7 @@ keep MEDUSA_ADMIN_PASSWORD "$(gen 12)"
 source "$STATE"
 
 ACR="acrstellashop${SUFFIX}"
-PG="psql-stella-shop-${SUFFIX}"
+PG="${PG_NAME:-psql-stella-shop-we-${SUFFIX}}"
 PG_ADMIN=stellaadmin
 PG_DB=stella_shop
 STORAGE="ststellashop${SUFFIX}"
