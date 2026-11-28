@@ -14,7 +14,7 @@ say() { printf '\n▸ %s\n' "$*"; }
 exists() { "$@" >/dev/null 2>&1; }
 
 RG="${RG:-rg-stella-shop}"
-LOCATION="${LOCATION:-uaenorth}"
+LOCATION="${LOCATION:-westeurope}"
 STATE=deploy/.env.azure
 touch "$STATE"
 # shellcheck disable=SC1090
@@ -56,7 +56,7 @@ exists az acr show -g "$RG" -n "$ACR" || az acr create -g "$RG" -n "$ACR" --sku 
 say "Postgres $PG"
 if ! exists az postgres flexible-server show -g "$RG" -n "$PG"; then
   az postgres flexible-server create -g "$RG" -n "$PG" -l "$LOCATION" \
-    --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version "${PG_VERSION:-16}" \
+    --tier "${PG_TIER:-Burstable}" --sku-name "${PG_SKU:-Standard_B1ms}" --storage-size 32 --version "${PG_VERSION:-16}" \
     --admin-user "$PG_ADMIN" --admin-password "$PG_ADMIN_PASSWORD" \
     --public-access 0.0.0.0 --yes -o none
 fi
