@@ -14,6 +14,7 @@ const CI = Boolean(process.env.CI);
 
 const DOTENV = path.join(STOREFRONT_DIR, 'node_modules', '.bin', 'dotenv');
 const MEDUSA = path.join(BACKEND_DIR, 'node_modules', '.bin', 'medusa');
+const LINK_STATIC = path.join(BACKEND_DIR, 'scripts', 'link-static.mjs');
 const ENV_FILES = `-e ${path.join(REPO_ROOT, '.env')} -e ${path.join(REPO_ROOT, '.env.example')}`;
 
 const backendPort = new URL(E2E_BACKEND_URL).port || '9000';
@@ -60,7 +61,8 @@ export default defineConfig({
   webServer: [
     {
       name: 'backend',
-      command: `${DOTENV} ${ENV_FILES} -- ${MEDUSA} start`,
+      // Medusa serves /static from <cwd>/static, but the seed uploads into apps/backend/static: link the two first.
+      command: `node ${LINK_STATIC} && ${DOTENV} ${ENV_FILES} -- ${MEDUSA} start`,
       cwd: path.join(BACKEND_DIR, '.medusa', 'server'),
       url: new URL('/health', E2E_BACKEND_URL).toString(),
       // The storefront scripts export PORT=3100; the backend must listen on its own port.
