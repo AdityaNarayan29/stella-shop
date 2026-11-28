@@ -55,6 +55,52 @@ export function Badge({
   return <span className={cx('hs-badge', `hs-badge--${tone}`, className)} {...rest} />;
 }
 
+export function Eyebrow({
+  marker,
+  tone = 'muted',
+  className,
+  children,
+  ...rest
+}: HTMLAttributes<HTMLSpanElement> & { marker?: boolean; tone?: 'muted' | 'signal' }) {
+  return (
+    <span className={cx('hs-eyebrow', `hs-eyebrow--${tone}`, className)} {...rest}>
+      {marker && <svg aria-hidden="true" width={8} height={8} />}
+      {children}
+    </span>
+  );
+}
+
+export const Card = forwardRef<
+  HTMLDivElement,
+  HTMLAttributes<HTMLDivElement> & {
+    interactive?: boolean;
+    selected?: boolean;
+    recommended?: boolean | string;
+    padding?: 'sm' | 'md' | 'lg';
+    material?: 'glass' | 'solid';
+  }
+>(function Card(
+  { interactive, selected, recommended, padding = 'md', material = 'glass', className, children, ...rest },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      className={cx(
+        'hs-card',
+        material === 'glass' ? 'hs-glass' : 'hs-card--solid',
+        `hs-panel--pad-${padding}`,
+        interactive && 'hs-card--interactive',
+        (selected || Boolean(recommended)) && 'hs-card--selected',
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+});
+
 export const SearchField = forwardRef<
   HTMLInputElement,
   Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { shortcut?: string; onClear?: () => void }
