@@ -45,7 +45,7 @@ export function Footer({ categories, theme }: FooterProps) {
         columns={columns}
         legal={
           <>
-            <span className="min-w-0 flex-1">{FOOTER_LEGAL}</span>
+            <span className="min-w-0 flex-1 text-[var(--hs-text-muted)]">{FOOTER_LEGAL}</span>
             <ThemeToggle theme={theme} />
           </>
         }

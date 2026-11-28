@@ -139,6 +139,8 @@ test('the footer toggle switches to dark at once, persists in the cookie and the
   await expect(root).toHaveAttribute('data-hs-theme', 'dark');
   expect(documentLoads).toBe(0);
 
+  // router.refresh() re-streams the head; wait for the title before axe runs.
+  await expect(page).toHaveTitle(/Stella Shop/);
   await checkA11y(page);
 
   // Persists across a reload, rendered dark from the first byte.
@@ -165,5 +167,6 @@ test('the footer toggle switches to dark at once, persists in the cookie and the
   await expect(root).toHaveAttribute('data-hs-theme', 'light');
   expect(await serverThemes(request, `${THEME_COOKIE}=${await themeCookie(context)}`)).toEqual(['light']);
 
+  await expect(page).toHaveTitle(/Stella Shop/);
   await checkA11y(page);
 });
