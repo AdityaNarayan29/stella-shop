@@ -17,7 +17,7 @@ const NEW_PRICE_TEXT = /^AED\s34\.50$/;
 const PRICE_WINDOW_MS = 75_000;
 
 let admin: AdminApi;
-let previousPrice: number;
+let previousPrice: number | undefined;
 
 async function currentAedPrice(): Promise<number> {
   const product = await admin.getProduct(OWNED.handle);
@@ -27,6 +27,8 @@ async function currentAedPrice(): Promise<number> {
 }
 
 test.beforeEach(async () => {
+  // Reset first so a failed sign-in below cannot leave afterEach restoring a stale or undefined price.
+  previousPrice = undefined;
   admin = await adminApi();
   previousPrice = await currentAedPrice();
   // A leftover NEW_PRICE (an earlier run that could not restore) would make the test pass without a change.
@@ -36,6 +38,8 @@ test.beforeEach(async () => {
 });
 
 test.afterEach(async () => {
+  // beforeEach failed before reading the price: nothing was changed, and its own error is the one to report.
+  if (previousPrice === undefined) return;
   await admin.setVariantPrice(OWNED, previousPrice);
   expect(await currentAedPrice()).toBe(previousPrice);
 });
