@@ -5,7 +5,7 @@ import { ContainerRegistrationKeys } from '@medusajs/framework/utils';
 import { medusaIntegrationTestRunner } from '@medusajs/test-utils';
 import { seedCatalog } from '../../src/scripts/seed/catalog';
 import { type CommerceSetup, seedCommerce } from '../../src/scripts/seed/commerce';
-import { CATEGORIES, FIXTURES } from '../../src/scripts/seed-data';
+import { CATEGORIES, catalogForMode, FIXTURES } from '../../src/scripts/seed-data';
 
 jest.setTimeout(240 * 1000);
 
@@ -65,14 +65,15 @@ interface StoreProduct {
 
 medusaIntegrationTestRunner({
   testSuite: ({ api, getContainer }) => {
-    describe('seedCatalog (full mode)', () => {
+    describe('seedCatalog', () => {
       let commerce: CommerceSetup;
       let headers: { headers: Record<string, string> };
 
       beforeEach(async () => {
         const container = getContainer();
         commerce = await seedCommerce(container);
-        await seedCatalog(container, commerce, 'full');
+        // minimal per test: seeding the full catalog before every test would be too slow; one test below runs full.
+        await seedCatalog(container, commerce, 'minimal');
         headers = { headers: { 'x-publishable-api-key': commerce.publishableKeyToken } };
       });
 
@@ -154,10 +155,11 @@ medusaIntegrationTestRunner({
         }
       });
 
-      it('is idempotent: a second full run changes no counts and uploads nothing', async () => {
+      it('seeds the full catalog idempotently: a second full run changes no counts and uploads nothing', async () => {
         const container = getContainer();
+        await seedCatalog(container, await seedCommerce(container), 'full');
         const before = await countRecords(container);
-        expect(before.product).toBe(FIXTURE_HANDLES.length);
+        expect(before.product).toBe(catalogForMode('full').products.length);
         expect(before.price_list).toBe(1);
 
         const second = await seedCatalog(container, await seedCommerce(container), 'full');
