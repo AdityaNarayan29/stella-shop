@@ -1,0 +1,41 @@
+{
+  "orders": [
+    {
+      "id": "order_01M8FW15VJ2XYNPB4YJBMBZNHJ",
+      "display_id": 2,
+      "created_at": "2026-11-28T01:24:05.107Z",
+      "status": "pending",
+      "fulfillment_status": "not_fulfilled",
+      "currency_code": "aed",
+      "total": 363.2,
+      "items": [
+        {
+          "id": "ordli_01M8FW15VJCA5J41SGTMB9NNV0",
+          "quantity": 2
+        },
+        {
+          "id": "ordli_01M8FW15VJYGNANBKHHW4KHMFK",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "order_01M8FW148F93YXKH4BMV035DR3",
+      "display_id": 1,
+      "created_at": "2026-11-28T01:24:03.475Z",
+      "status": "pending",
+      "fulfillment_status": "not_fulfilled",
+      "currency_code": "aed",
+      "total": 299.2,
+      "items": [
+        {
+          "id": "ordli_01M8FW148HPXZCC2AHGV5V8RV5",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "count": 2,
+  "offset": 0,
+  "limit": 10
+}
