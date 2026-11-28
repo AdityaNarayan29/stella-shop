@@ -7,7 +7,7 @@ import { parseSeedMode } from './seed/util/seed-mode';
 
 /**
  * `make seed` / `medusa exec ./src/scripts/seed.ts`. Idempotent (contracts/seed.md): commerce setup, then the
- * catalog step. SEED_MODE is minimal | full (default full; until E3, full seeds the same as minimal).
+ * catalog step. SEED_MODE is minimal (fixtures only) | full (default: fixtures plus the mock catalog).
  * Never creates customers or orders.
  */
 export default async function seed({ container }: ExecArgs): Promise<void> {

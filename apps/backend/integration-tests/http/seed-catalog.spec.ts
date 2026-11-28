@@ -5,7 +5,8 @@ import { ContainerRegistrationKeys } from '@medusajs/framework/utils';
 import { medusaIntegrationTestRunner } from '@medusajs/test-utils';
 import { seedCatalog } from '../../src/scripts/seed/catalog';
 import { type CommerceSetup, seedCommerce } from '../../src/scripts/seed/commerce';
-import { CATEGORIES, catalogForMode, FIXTURES } from '../../src/scripts/seed-data';
+import { CATEGORIES, CATEGORY_PRODUCTS, catalogForMode, FIXTURES } from '../../src/scripts/seed-data';
+import { TOP_LEVEL_HANDLES } from '../../src/scripts/seed-data/rules';
 
 jest.setTimeout(240 * 1000);
 
@@ -157,10 +158,36 @@ medusaIntegrationTestRunner({
 
       it('seeds the full catalog idempotently: a second full run changes no counts and uploads nothing', async () => {
         const container = getContainer();
+        const fullProducts = catalogForMode('full').products;
         await seedCatalog(container, await seedCommerce(container), 'full');
         const before = await countRecords(container);
-        expect(before.product).toBe(catalogForMode('full').products.length);
+        expect(before.product).toBe(fullProducts.length);
         expect(before.price_list).toBe(1);
+
+        // Every full-mode product is listed in the publishable key's sales channel.
+        const listing = await api.get('/store/products?limit=1&fields=id', headers);
+        expect(listing.status).toBe(200);
+        expect(listing.data.count).toBe(fullProducts.length);
+
+        // A mock-catalog (non-fixture) product from each top-level category has uploaded images and metadata.
+        expect(MEDIA_BASE_URL).not.toBe('');
+        for (const handle of TOP_LEVEL_HANDLES) {
+          const sample = CATEGORY_PRODUCTS[handle][0];
+          if (!sample) {
+            throw new Error(`no mock-catalog product in ${handle}`);
+          }
+          expect(FIXTURE_HANDLES).not.toContain(sample.handle);
+          const product = await storeProduct(sample.handle);
+          expect(product.images.length).toBeGreaterThanOrEqual(2);
+          for (const image of product.images) {
+            expect(image.url.startsWith(`${MEDIA_BASE_URL}/`)).toBe(true);
+          }
+          expect(product.metadata).toMatchObject({
+            released: sample.released,
+            brand: sample.brand,
+            specs: sample.specs,
+          });
+        }
 
         const second = await seedCatalog(container, await seedCommerce(container), 'full');
         const after = await countRecords(container);
