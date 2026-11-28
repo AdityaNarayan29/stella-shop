@@ -263,14 +263,13 @@ describe('Weekend deals price list', () => {
 });
 
 describe('catalogForMode', () => {
-  it.each(['minimal', 'full'] as const)(
-    '%s returns the tree, collections, fixtures and sale list',
-    (mode) => {
-      const catalog = catalogForMode(mode);
-      expect(catalog.products).toBe(FIXTURES);
-      expect(catalog.categories).toHaveLength(8);
-      expect(catalog.collections).toHaveLength(2);
-      expect(catalog.salePriceList.prices).toHaveLength(3);
-    },
-  );
+  // Full mode adds every category file's products after the fixtures, so it is
+  // covered by rules.unit.spec.ts; only minimal mode is exactly the fixtures.
+  it('minimal returns the tree, collections, fixtures and sale list', () => {
+    const catalog = catalogForMode('minimal');
+    expect(catalog.products).toBe(FIXTURES);
+    expect(catalog.categories).toHaveLength(8);
+    expect(catalog.collections).toHaveLength(2);
+    expect(catalog.salePriceList.prices).toHaveLength(3);
+  });
 });
