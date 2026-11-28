@@ -56,3 +56,10 @@ export const miniBagCart: CartView = {
   next_step: 'contact',
   has_issues: false,
 };
+
+/** The same cart with one line the shopper must fix before checkout. */
+export const miniBagCartWithIssues: CartView = {
+  ...miniBagCart,
+  items: [{ ...auroraLine, issue: 'out_of_stock' }, chaiLine],
+  has_issues: true,
+};
