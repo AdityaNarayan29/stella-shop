@@ -1,6 +1,11 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { auroraLine, chaiLine, miniBagCart } from '@/components/cart/__fixtures__/mini-bag';
+import {
+  auroraLine,
+  chaiLine,
+  miniBagCart,
+  miniBagCartWithIssues,
+} from '@/components/cart/__fixtures__/mini-bag';
 import { MiniBag } from '@/components/cart/MiniBag';
 import { closeMiniBag, getSnapshot, openMiniBag } from '@/components/cart/mini-bag-store';
 import { formatMoney } from '@/lib/format/money';
@@ -77,6 +82,41 @@ describe('MiniBag', () => {
     expect(link).toHaveClass('hs-btn', 'hs-btn--secondary');
     expect(link.querySelector('button')).toBeNull();
     expect(dialog.querySelector('button a')).toBeNull();
+  });
+
+  it('"Go to checkout" is the only primary, a link to /checkout next to "View bag"', () => {
+    render(<MiniBag />);
+    const dialog = openWith();
+
+    const checkout = within(dialog).getByRole('link', { name: 'Go to checkout' });
+    expect(checkout).toHaveAttribute('href', '/checkout');
+    expect(checkout).toHaveClass('hs-btn', 'hs-btn--primary', 'hs-btn--product', 'hs-btn--full');
+    expect(checkout.querySelector('button')).toBeNull();
+    expect(within(dialog).getByRole('link', { name: 'View bag' })).toHaveAttribute('href', '/cart');
+    expect(dialog.querySelectorAll('.hs-btn--primary')).toHaveLength(1);
+    expect(
+      within(dialog).queryByText('Fix the items in your bag to go to checkout.'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('clicking "Go to checkout" closes the mini-bag', () => {
+    render(<MiniBag />);
+    const dialog = openWith();
+
+    fireEvent.click(within(dialog).getByRole('link', { name: 'Go to checkout' }));
+
+    expect(getSnapshot().open).toBe(false);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('with has_issues hides "Go to checkout" and asks to fix the bag', () => {
+    render(<MiniBag />);
+    const dialog = openWith(miniBagCartWithIssues);
+
+    expect(within(dialog).queryByRole('link', { name: 'Go to checkout' })).not.toBeInTheDocument();
+    expect(within(dialog).getByText('Fix the items in your bag to go to checkout.')).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: 'View bag' })).toHaveAttribute('href', '/cart');
+    expect(dialog.querySelector('.hs-btn--primary')).toBeNull();
   });
 
   it('"Continue shopping" is a tertiary button that closes the drawer', () => {
