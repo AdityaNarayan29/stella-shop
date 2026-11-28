@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: remotePatternsFromMediaHosts(process.env.MEDIA_HOSTS || 'localhost:9000'),
+    // Next 16 refuses to optimise images from private hosts. Local dev and E2E serve media from localhost:9000;
+    // production media hosts are public, so this stays off there.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production',
   },
 };
 

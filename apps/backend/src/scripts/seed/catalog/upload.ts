@@ -6,11 +6,20 @@ export interface SvgFile {
   svg: string;
 }
 
+export interface BinaryFile {
+  filename: string;
+  mimeType: string;
+  content: Buffer;
+}
+
 /**
- * Uploads generated SVGs through the File Module (`file-local` in dev, S3 in production) and returns the URLs the
- * provider gives back, in input order. Image URLs are never built by hand (contracts/seed.md → Generated images).
+ * Uploads files through the File Module (`file-local` in dev, S3 in production) and returns the URLs the provider
+ * gives back, in input order. Image URLs are never built by hand (contracts/seed.md → Generated images).
  */
-export async function uploadSvgs(container: MedusaContainer, files: readonly SvgFile[]): Promise<string[]> {
+export async function uploadFiles(
+  container: MedusaContainer,
+  files: readonly BinaryFile[],
+): Promise<string[]> {
   if (files.length === 0) {
     return [];
   }
@@ -18,8 +27,8 @@ export async function uploadSvgs(container: MedusaContainer, files: readonly Svg
     input: {
       files: files.map((file) => ({
         filename: file.filename,
-        mimeType: 'image/svg+xml',
-        content: Buffer.from(file.svg, 'utf8').toString('base64'),
+        mimeType: file.mimeType,
+        content: file.content.toString('base64'),
         access: 'public' as const,
       })),
     },
@@ -28,4 +37,16 @@ export async function uploadSvgs(container: MedusaContainer, files: readonly Svg
     throw new Error(`seed: uploaded ${result.length} of ${files.length} images`);
   }
   return result.map((file) => file.url);
+}
+
+/** Uploads generated SVGs (see uploadFiles). */
+export async function uploadSvgs(container: MedusaContainer, files: readonly SvgFile[]): Promise<string[]> {
+  return uploadFiles(
+    container,
+    files.map((file) => ({
+      filename: file.filename,
+      mimeType: 'image/svg+xml',
+      content: Buffer.from(file.svg, 'utf8'),
+    })),
+  );
 }

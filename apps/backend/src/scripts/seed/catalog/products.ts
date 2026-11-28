@@ -11,8 +11,9 @@ import {
 import { leafCategory, productMetadata } from '../../seed-data';
 import type { SeedProduct, SeedVariant } from '../../seed-data/types';
 import { imageVersion, productImageTints, productSvg } from '../../seed-images';
+import { photoVersion, seedPhotos } from '../../seed-photos';
 import type { CommerceSetup } from '../commerce';
-import { uploadSvgs } from './upload';
+import { type BinaryFile, uploadFiles } from './upload';
 
 const CURRENCY = 'aed';
 
@@ -82,7 +83,11 @@ function variantTitle(product: SeedProduct, variant: SeedVariant): string {
 }
 
 /** Generator inputs for a product's images (also hashed into metadata.image_version). */
-function imagePlan(product: SeedProduct) {
+function imagePlan(product: SeedProduct): { version: string; render: () => BinaryFile[] } {
+  const photos = seedPhotos('product', product.handle);
+  if (photos.length > 0) {
+    return { version: photoVersion(photos), render: () => photos };
+  }
   const leaf = leafCategory(product.category);
   const palette = leaf.parent.palette;
   const tints = productImageTints(product, palette);
@@ -91,7 +96,11 @@ function imagePlan(product: SeedProduct) {
     render: () =>
       tints.map((tint, index) => ({
         filename: `product-${product.handle}-${index + 1}.svg`,
-        svg: productSvg({ handle: product.handle, categoryPalette: palette, motif: leaf.motif, tint, index }),
+        mimeType: 'image/svg+xml',
+        content: Buffer.from(
+          productSvg({ handle: product.handle, categoryPalette: palette, motif: leaf.motif, tint, index }),
+          'utf8',
+        ),
       })),
   };
 }
@@ -164,7 +173,7 @@ export async function seedProducts(
     const sortedImages = [...(existing?.images ?? [])].sort((a, b) => a.rank - b.rank);
     let urls: string[] | undefined;
     if (!existing || currentMeta.image_version !== images.version || sortedImages.length === 0) {
-      urls = await uploadSvgs(container, images.render());
+      urls = await uploadFiles(container, images.render());
       uploads += urls.length;
     }
     const fields = {
