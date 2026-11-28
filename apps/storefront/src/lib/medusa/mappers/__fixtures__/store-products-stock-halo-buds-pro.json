@@ -1,0 +1,18 @@
+{
+  "products": [
+    {
+      "id": "prod_01M8G04ZPJGBB6ENQHQQJHAHX3",
+      "status": "published",
+      "variants": [
+        {
+          "id": "variant_01M8G04ZR7QGRX18MAXZTA7AWW",
+          "manage_inventory": true,
+          "inventory_quantity": 40
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "offset": 0,
+  "limit": 50
+}
