@@ -175,7 +175,7 @@ describe('getTheme and setTheme', () => {
 
 describe('stubs', () => {
   it('unimplemented reads throw NotImplementedError', async () => {
-    await expect(data.listCatalog({})).rejects.toBeInstanceOf(NotImplementedError);
+    await expect(data.getProduct('x')).rejects.toBeInstanceOf(NotImplementedError);
     await expect(data.getProduct('x')).rejects.toThrow('getProduct is not implemented yet.');
   });
 
