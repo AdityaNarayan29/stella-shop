@@ -1,0 +1,138 @@
+{
+  "products": [
+    {
+      "id": "prod_01M8G04GT6XGPBN0TXK152DV9E",
+      "handle": "zephyr-desk-fan",
+      "title": "Zephyr Quiet Desk Fan",
+      "subtitle": null,
+      "description": "A compact desk fan with three speeds and a whisper-quiet motor for the home office.\n\nThe head tilts and oscillates, and it runs from USB-C.",
+      "thumbnail": "http://localhost:9000/static/1795833348930-product-zephyr-desk-fan-1.svg",
+      "metadata": {
+        "brand": "Zephyr",
+        "specs": [
+          {
+            "label": "Speeds",
+            "value": "3"
+          },
+          {
+            "label": "Power",
+            "value": "USB-C, 5 V"
+          },
+          {
+            "label": "Noise",
+            "value": "Under 30 dB on low"
+          }
+        ],
+        "released": "2026-06-27",
+        "seed_key": "zephyr-desk-fan",
+        "sort_rank": 90,
+        "image_version": "48302946311502ea"
+      },
+      "variants": [
+        {
+          "id": "variant_01M8G04GVMG0B2HHW5WQEC1THK",
+          "title": "White",
+          "sku": "ZEP-FAN-WHT",
+          "allow_backorder": false,
+          "manage_inventory": true,
+          "variant_rank": 0,
+          "created_at": "2026-11-28T02:35:48.980Z",
+          "options": [
+            {
+              "id": "optval_01M8G04GT6R6EJE5NWX9SDFZN7",
+              "value": "White",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04GT6J93TTY7EN0WGVDM3",
+                "title": "Colour"
+              }
+            }
+          ],
+          "calculated_price": {
+            "id": "pset_01M8G04GWCRHD11FX3MEA9G38M",
+            "is_calculated_price_tax_inclusive": true,
+            "calculated_amount": 149,
+            "is_original_price_tax_inclusive": true,
+            "original_amount": 149,
+            "currency_code": "aed"
+          },
+          "inventory_quantity": 0
+        },
+        {
+          "id": "variant_01M8G04GVMCJCNGY6363YPS1W4",
+          "title": "Black",
+          "sku": "ZEP-FAN-BLK",
+          "allow_backorder": false,
+          "manage_inventory": true,
+          "variant_rank": 0,
+          "created_at": "2026-11-28T02:35:48.980Z",
+          "options": [
+            {
+              "id": "optval_01M8G04GT6CF3809H6G67Z9FX3",
+              "value": "Black",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04GT6J93TTY7EN0WGVDM3",
+                "title": "Colour"
+              }
+            }
+          ],
+          "calculated_price": {
+            "id": "pset_01M8G04GWCBK3BEYFMY5YD0EEE",
+            "is_calculated_price_tax_inclusive": true,
+            "calculated_amount": 149,
+            "is_original_price_tax_inclusive": true,
+            "original_amount": 149,
+            "currency_code": "aed"
+          },
+          "inventory_quantity": 0
+        }
+      ],
+      "options": [
+        {
+          "id": "opt_01M8G04GT6J93TTY7EN0WGVDM3",
+          "title": "Colour",
+          "values": [
+            {
+              "id": "optval_01M8G04GT6R6EJE5NWX9SDFZN7",
+              "value": "White",
+              "rank": null
+            },
+            {
+              "id": "optval_01M8G04GT6CF3809H6G67Z9FX3",
+              "value": "Black",
+              "rank": null
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "id": "img_01M8G04GT66RJX82CGD7R8B2M2",
+          "url": "http://localhost:9000/static/1795833348930-product-zephyr-desk-fan-1.svg",
+          "rank": 0
+        },
+        {
+          "id": "img_01M8G04GT66HBT6T8RBC5R2JJM",
+          "url": "http://localhost:9000/static/1795833348930-product-zephyr-desk-fan-2.svg",
+          "rank": 1
+        }
+      ],
+      "categories": [
+        {
+          "id": "pcat_01M8G04FVXEGXXVJZN5Y5SGSWG",
+          "name": "Small Appliances",
+          "handle": "small-appliances",
+          "rank": 2,
+          "parent_category_id": "pcat_01M8G04FQ8DEG4DS768CS8331F",
+          "parent_category": {
+            "id": "pcat_01M8G04FQ8DEG4DS768CS8331F"
+          }
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "offset": 0,
+  "limit": 50
+}

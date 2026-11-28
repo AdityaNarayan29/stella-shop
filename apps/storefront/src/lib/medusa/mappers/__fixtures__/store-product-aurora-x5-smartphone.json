@@ -1,0 +1,262 @@
+{
+  "products": [
+    {
+      "id": "prod_01M8G04G0RNRFYVQQDV4XSMR31",
+      "handle": "aurora-x5-smartphone",
+      "title": "Aurora X5 Smartphone",
+      "subtitle": null,
+      "description": "A slim phone with a bright 6.5-inch display that stays readable in midday sun.\n\nThe dual camera handles night scenes well, and the battery comfortably lasts a full day.",
+      "thumbnail": "http://localhost:9000/static/1795833348115-product-aurora-x5-smartphone-1.svg",
+      "metadata": {
+        "brand": "Aurora",
+        "specs": [
+          {
+            "label": "Display",
+            "value": "6.5-inch OLED, 120 Hz"
+          },
+          {
+            "label": "Camera",
+            "value": "50 MP main, 12 MP ultra-wide"
+          },
+          {
+            "label": "Battery",
+            "value": "4,800 mAh"
+          },
+          {
+            "label": "Dual SIM",
+            "value": "Yes (nano + eSIM)"
+          }
+        ],
+        "released": "2026-06-03",
+        "seed_key": "aurora-x5-smartphone",
+        "sort_rank": 10,
+        "image_version": "b58cdfcf508178c5"
+      },
+      "variants": [
+        {
+          "id": "variant_01M8G04G2P0FNKNRJ834XX5E7M",
+          "title": "128 GB / Midnight",
+          "sku": "AUR-X5-128-MID",
+          "allow_backorder": false,
+          "manage_inventory": true,
+          "variant_rank": 0,
+          "created_at": "2026-11-28T02:35:48.182Z",
+          "options": [
+            {
+              "id": "optval_01M8G04G0TGRQD3YW6Z0TA21ND",
+              "value": "128 GB",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RR1ZR0TXFW06ES9X9",
+                "title": "Storage"
+              }
+            },
+            {
+              "id": "optval_01M8G04G0TMYSF2WHE4V6G8P70",
+              "value": "Midnight",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RRQ78E4H747N6770R",
+                "title": "Colour"
+              }
+            }
+          ],
+          "calculated_price": {
+            "id": "pset_01M8G04G3NVTV0Y5CE8P2886N7",
+            "is_calculated_price_tax_inclusive": true,
+            "calculated_amount": 1899,
+            "is_original_price_tax_inclusive": true,
+            "original_amount": 1899,
+            "currency_code": "aed"
+          },
+          "inventory_quantity": 20
+        },
+        {
+          "id": "variant_01M8G04G2PJYYBJM1AR2A7FKFF",
+          "title": "128 GB / Sand",
+          "sku": "AUR-X5-128-SND",
+          "allow_backorder": false,
+          "manage_inventory": true,
+          "variant_rank": 0,
+          "created_at": "2026-11-28T02:35:48.182Z",
+          "options": [
+            {
+              "id": "optval_01M8G04G0TGRQD3YW6Z0TA21ND",
+              "value": "128 GB",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RR1ZR0TXFW06ES9X9",
+                "title": "Storage"
+              }
+            },
+            {
+              "id": "optval_01M8G04G0TN2PC58Z2TDG6ZB95",
+              "value": "Sand",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RRQ78E4H747N6770R",
+                "title": "Colour"
+              }
+            }
+          ],
+          "calculated_price": {
+            "id": "pset_01M8G04G3NY324XJE96X80XKQP",
+            "is_calculated_price_tax_inclusive": true,
+            "calculated_amount": 1899,
+            "is_original_price_tax_inclusive": true,
+            "original_amount": 1899,
+            "currency_code": "aed"
+          },
+          "inventory_quantity": 20
+        },
+        {
+          "id": "variant_01M8G04G2PCRAP4141AEZV6EE8",
+          "title": "256 GB / Midnight",
+          "sku": "AUR-X5-256-MID",
+          "allow_backorder": false,
+          "manage_inventory": true,
+          "variant_rank": 0,
+          "created_at": "2026-11-28T02:35:48.182Z",
+          "options": [
+            {
+              "id": "optval_01M8G04G0TBE67052XQXAK4WFR",
+              "value": "256 GB",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RR1ZR0TXFW06ES9X9",
+                "title": "Storage"
+              }
+            },
+            {
+              "id": "optval_01M8G04G0TMYSF2WHE4V6G8P70",
+              "value": "Midnight",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RRQ78E4H747N6770R",
+                "title": "Colour"
+              }
+            }
+          ],
+          "calculated_price": {
+            "id": "pset_01M8G04G3NBAG2RDJ5K4EHVJ5E",
+            "is_calculated_price_tax_inclusive": true,
+            "calculated_amount": 2199,
+            "is_original_price_tax_inclusive": true,
+            "original_amount": 2199,
+            "currency_code": "aed"
+          },
+          "inventory_quantity": 5
+        },
+        {
+          "id": "variant_01M8G04G2PQ9N1RKS7M6XR9SMX",
+          "title": "256 GB / Sand",
+          "sku": "AUR-X5-256-SND",
+          "allow_backorder": false,
+          "manage_inventory": true,
+          "variant_rank": 0,
+          "created_at": "2026-11-28T02:35:48.182Z",
+          "options": [
+            {
+              "id": "optval_01M8G04G0TBE67052XQXAK4WFR",
+              "value": "256 GB",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RR1ZR0TXFW06ES9X9",
+                "title": "Storage"
+              }
+            },
+            {
+              "id": "optval_01M8G04G0TN2PC58Z2TDG6ZB95",
+              "value": "Sand",
+              "rank": null,
+              "option": {
+                "id": "opt_01M8G04G0RRQ78E4H747N6770R",
+                "title": "Colour"
+              }
+            }
+          ],
+          "calculated_price": {
+            "id": "pset_01M8G04G3NZCA277E0CNKVFVKQ",
+            "is_calculated_price_tax_inclusive": true,
+            "calculated_amount": 2199,
+            "is_original_price_tax_inclusive": true,
+            "original_amount": 2199,
+            "currency_code": "aed"
+          },
+          "inventory_quantity": 0
+        }
+      ],
+      "options": [
+        {
+          "id": "opt_01M8G04G0RRQ78E4H747N6770R",
+          "title": "Colour",
+          "values": [
+            {
+              "id": "optval_01M8G04G0TMYSF2WHE4V6G8P70",
+              "value": "Midnight",
+              "rank": null
+            },
+            {
+              "id": "optval_01M8G04G0TN2PC58Z2TDG6ZB95",
+              "value": "Sand",
+              "rank": null
+            }
+          ]
+        },
+        {
+          "id": "opt_01M8G04G0RR1ZR0TXFW06ES9X9",
+          "title": "Storage",
+          "values": [
+            {
+              "id": "optval_01M8G04G0TGRQD3YW6Z0TA21ND",
+              "value": "128 GB",
+              "rank": null
+            },
+            {
+              "id": "optval_01M8G04G0TBE67052XQXAK4WFR",
+              "value": "256 GB",
+              "rank": null
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "id": "img_01M8G04G0SESFH8GGT8F8B1MHA",
+          "url": "http://localhost:9000/static/1795833348115-product-aurora-x5-smartphone-1.svg",
+          "rank": 0
+        },
+        {
+          "id": "img_01M8G04G0S3A55YJ6ZSD5YA9P0",
+          "url": "http://localhost:9000/static/1795833348115-product-aurora-x5-smartphone-2.svg",
+          "rank": 1
+        },
+        {
+          "id": "img_01M8G04G0SD1P9DPVZFDZ05N7V",
+          "url": "http://localhost:9000/static/1795833348115-product-aurora-x5-smartphone-3.svg",
+          "rank": 2
+        },
+        {
+          "id": "img_01M8G04G0SMZ2RX70WHSEB4KPF",
+          "url": "http://localhost:9000/static/1795833348115-product-aurora-x5-smartphone-4.svg",
+          "rank": 3
+        }
+      ],
+      "categories": [
+        {
+          "id": "pcat_01M8G04FSDD1EHYX4VJ023C6TY",
+          "name": "Smartphones",
+          "handle": "smartphones",
+          "rank": 0,
+          "parent_category_id": "pcat_01M8G04FPMEQTCY3KSR9P7MFAA",
+          "parent_category": {
+            "id": "pcat_01M8G04FPMEQTCY3KSR9P7MFAA"
+          }
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "offset": 0,
+  "limit": 50
+}
