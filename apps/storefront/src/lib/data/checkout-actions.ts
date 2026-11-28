@@ -2,7 +2,6 @@
 import 'server-only';
 import type {
   InitPayment,
-  PlaceOrder,
   SetCheckoutAddress,
   SetCheckoutEmail,
   SetShippingMethod,
@@ -16,5 +15,3 @@ export const setCheckoutAddress: SetCheckoutAddress = async () => notAvailableYe
 export const setShippingMethod: SetShippingMethod = async () => notAvailableYet();
 
 export const initPayment: InitPayment = async () => notAvailableYet();
-
-export const placeOrder: PlaceOrder = async () => notAvailableYet();
