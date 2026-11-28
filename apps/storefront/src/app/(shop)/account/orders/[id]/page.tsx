@@ -16,10 +16,16 @@ interface OrderPageProps {
 /** One backend read per request, shared by generateMetadata and the page. */
 const loadOrder = cache((id: string) => getCustomerOrder(id));
 
+/**
+ * Resolves before the response starts streaming, so it decides the status (#47): a signed-out visitor is
+ * redirected to sign in, and an unknown id or another customer's order is a real HTTP 404 with the not-found title.
+ */
 export async function generateMetadata({ params }: OrderPageProps): Promise<Metadata> {
   const { id } = await params;
+  await requireCustomer(routes.order(id));
   const order = await loadOrder(id);
-  return { title: order ? `Order #${order.display_id}` : 'Order', robots: { index: false } };
+  if (!order) notFound();
+  return { title: `Order #${order.display_id}`, robots: { index: false } };
 }
 
 /** PRD F9: one of the signed-in customer's orders. Unknown ids and other customers' orders are 404. */
