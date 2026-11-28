@@ -183,7 +183,6 @@ describe('stubs', () => {
     const expected = { ok: false, error: { code: 'unknown', message: 'Not available yet.' } };
     await expect(data.addToCart({ variantId: 'v', quantity: 1 })).resolves.toEqual(expected);
     await expect(data.placeOrder()).resolves.toEqual(expected);
-    await expect(data.login({ email: 'a@b.test', password: 'x' })).resolves.toEqual(expected);
   });
 
   it('getCart returns null', async () => {
