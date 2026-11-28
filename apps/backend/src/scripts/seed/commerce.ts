@@ -43,7 +43,7 @@ export async function seedCommerce(container: MedusaContainer): Promise<Commerce
   const salesChannelId = await ensureSalesChannel(container);
   const regionId = await ensureRegion(container);
   const storeId = await ensureStore(container, salesChannelId, regionId);
-  await ensureTaxInclusivePrices(container);
+  await ensureTaxInclusivePrices(container, regionId);
   await ensureTaxRegion(container);
   const stockLocationId = await ensureStockLocation(container, salesChannelId);
   const shippingProfileId = await ensureShippingProfile(container);
@@ -103,6 +103,9 @@ async function ensureRegion(container: MedusaContainer): Promise<string> {
           countries: [...region.countries],
           payment_providers: [...region.payment_providers],
           automatic_taxes: region.automatic_taxes,
+          // Medusa adds a region_id price preference for every region; shipping prices resolve with the region
+          // context, so it must be VAT inclusive too or delivery gets VAT added on top (issue #10).
+          is_tax_inclusive: true,
         },
       ],
     },
@@ -145,21 +148,39 @@ async function ensureStore(
   return store.id;
 }
 
-/** AED prices are VAT inclusive: price preference currency_code=aed, is_tax_inclusive=true. */
-async function ensureTaxInclusivePrices(container: MedusaContainer): Promise<void> {
-  const service = container.resolve(Modules.PRICING);
-  for (const currency of SEED_COMMERCE.tax_inclusive_currencies) {
-    const [existing] = await service.listPricePreferences({ attribute: 'currency_code', value: currency });
-    if (existing) {
-      if (!existing.is_tax_inclusive) {
-        await service.updatePricePreferences(existing.id, { is_tax_inclusive: true });
-      }
-      continue;
-    }
-    await createPricePreferencesWorkflow(container).run({
-      input: [{ attribute: 'currency_code', value: currency, is_tax_inclusive: true }],
-    });
+/**
+ * AED prices are VAT inclusive: price preference currency_code=aed and region_id=<UAE region> both have
+ * is_tax_inclusive=true. The region preference wins for prices resolved with a region context (shipping options),
+ * so existing DBs seeded before the fix get theirs flipped to true on re-run.
+ */
+async function ensureTaxInclusivePrices(container: MedusaContainer, regionId: string): Promise<void> {
+  const preferences = [
+    ...SEED_COMMERCE.tax_inclusive_currencies.map((currency) => ({
+      attribute: 'currency_code',
+      value: currency,
+    })),
+    { attribute: 'region_id', value: regionId },
+  ];
+  for (const preference of preferences) {
+    await ensureTaxInclusivePreference(container, preference);
   }
+}
+
+async function ensureTaxInclusivePreference(
+  container: MedusaContainer,
+  { attribute, value }: { attribute: string; value: string },
+): Promise<void> {
+  const service = container.resolve(Modules.PRICING);
+  const [existing] = await service.listPricePreferences({ attribute, value });
+  if (existing) {
+    if (!existing.is_tax_inclusive) {
+      await service.updatePricePreferences(existing.id, { is_tax_inclusive: true });
+    }
+    return;
+  }
+  await createPricePreferencesWorkflow(container).run({
+    input: [{ attribute, value, is_tax_inclusive: true }],
+  });
 }
 
 async function ensureTaxRegion(container: MedusaContainer): Promise<void> {

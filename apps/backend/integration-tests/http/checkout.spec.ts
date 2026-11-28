@@ -54,19 +54,42 @@ medusaIntegrationTestRunner({
         expect(shippingOptions).toHaveLength(2);
         expect(shippingOptions.map((option) => option.type.code).sort()).toEqual(['express', 'standard']);
 
-        const standard = shippingOptions.find((option) => option.type.code === 'standard');
-        if (!standard) {
-          throw new Error('standard shipping option missing');
-        }
-        const withShipping = await api.post(
-          `/store/carts/${cartId}/shipping-methods`,
-          { option_id: standard.id },
-          headers,
-        );
-        expect(withShipping.data.cart.shipping_methods).toHaveLength(1);
-        expect(withShipping.data.cart.shipping_methods[0].amount).toBe(
-          SEED_COMMERCE.shipping_options[0].price_aed,
-        );
+        // Delivery prices are VAT inclusive (issue #10): shipping_total is the flat AED price, never price + 5%.
+        const priceOf = (code: string): number => {
+          const seeded = SEED_COMMERCE.shipping_options.find((option) => option.type.code === code);
+          if (!seeded) {
+            throw new Error(`seed shipping option ${code} missing`);
+          }
+          return seeded.price_aed;
+        };
+        expect(priceOf('standard')).toBe(20);
+        expect(priceOf('express')).toBe(35);
+
+        const choose = async (code: string) => {
+          const option = shippingOptions.find((candidate) => candidate.type.code === code);
+          if (!option) {
+            throw new Error(`${code} shipping option missing`);
+          }
+          const response = await api.post(
+            `/store/carts/${cartId}/shipping-methods`,
+            { option_id: option.id },
+            headers,
+          );
+          return response.data.cart;
+        };
+
+        const withExpress = await choose('express');
+        expect(withExpress.shipping_methods).toHaveLength(1);
+        expect(withExpress.shipping_methods[0].amount).toBe(35);
+        expect(withExpress.shipping_total).toBe(35);
+        expect(withExpress.total).toBeCloseTo(withExpress.item_total + 35, 2);
+
+        const withStandard = await choose('standard');
+        expect(withStandard.shipping_methods).toHaveLength(1);
+        expect(withStandard.shipping_methods[0].amount).toBe(priceOf('standard'));
+        expect(withStandard.shipping_total).toBe(20);
+        expect(withStandard.item_total).toBe(product.price);
+        expect(withStandard.total).toBeCloseTo(withStandard.item_total + 20, 2);
 
         const collection = await api.post('/store/payment-collections', { cart_id: cartId }, headers);
         const collectionId: string = collection.data.payment_collection.id;

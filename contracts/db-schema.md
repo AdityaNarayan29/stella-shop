@@ -29,6 +29,7 @@ Our data conventions on top of Medusa entities:
 | product_variant | `manage_inventory` / `allow_backorder` | `true` / `false` |
 | price (variant price set) | `amount`, `currency_code` | one AED price per variant, major units |
 | price_preference | `attribute=currency_code`, `value=aed`, `is_tax_inclusive=true` | AED prices include VAT |
+| price_preference | `attribute=region_id`, `value=<UAE region id>`, `is_tax_inclusive=true` | created with the region (`is_tax_inclusive: true`); shipping prices resolve with the region context, so this keeps delivery VAT inclusive |
 | price_list | `title="Weekend deals"`, `type=sale`, `status=active` | sale prices for `sale_percent` products |
 | tax_region | `country_code=ae`, `provider_id=tp_system`, default rate 5% "UAE VAT" | |
 | region | `name="United Arab Emirates"`, `currency_code=aed`, countries `[ae]`, payment provider `pp_system_default` | exactly one region |

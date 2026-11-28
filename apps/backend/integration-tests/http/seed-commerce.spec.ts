@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { MedusaContainer } from '@medusajs/framework/types';
-import { ContainerRegistrationKeys } from '@medusajs/framework/utils';
+import { ContainerRegistrationKeys, Modules } from '@medusajs/framework/utils';
 import { medusaIntegrationTestRunner } from '@medusajs/test-utils';
 import { seedCommerce } from '../../src/scripts/seed/commerce';
 import { writeDevPublishableKey } from '../../src/scripts/seed/util/dev-publishable-key';
@@ -51,6 +51,26 @@ medusaIntegrationTestRunner({
         expect(afterFirst.shipping_option).toBe(2);
         expect(afterFirst.customer).toBe(0);
         expect(afterFirst.order).toBe(0);
+      });
+
+      it('flips a pre-existing region price preference to VAT inclusive on re-run', async () => {
+        const container = getContainer();
+        const setup = await seedCommerce(container);
+        const pricing = container.resolve(Modules.PRICING);
+        const [before] = await pricing.listPricePreferences({
+          attribute: 'region_id',
+          value: setup.regionId,
+        });
+        if (!before) {
+          throw new Error('region price preference missing');
+        }
+        // A DB seeded before issue #10 was fixed has the region preference stored as tax exclusive.
+        await pricing.updatePricePreferences(before.id, { is_tax_inclusive: false });
+
+        await seedCommerce(container);
+
+        const after = await pricing.listPricePreferences({ attribute: 'region_id', value: setup.regionId });
+        expect(after).toEqual([expect.objectContaining({ id: before.id, is_tax_inclusive: true })]);
       });
 
       it('links the commerce records as contracts/seed.md requires', async () => {
@@ -105,6 +125,13 @@ medusaIntegrationTestRunner({
           filters: { attribute: 'currency_code', value: 'aed' },
         });
         expect(preferences).toEqual([expect.objectContaining({ is_tax_inclusive: true })]);
+
+        const { data: regionPreferences } = await query.graph({
+          entity: 'price_preference',
+          fields: ['attribute', 'value', 'is_tax_inclusive'],
+          filters: { attribute: 'region_id', value: setup.regionId },
+        });
+        expect(regionPreferences).toEqual([expect.objectContaining({ is_tax_inclusive: true })]);
 
         const { data: stores } = await query.graph({
           entity: 'store',
