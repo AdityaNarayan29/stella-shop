@@ -1,2 +1,22 @@
 @import "tailwindcss";
 @import "@hire-stella/ui/tailwind.css";
+
+/*
+ * AA-safe subtle text (#48, #14). @hire-stella/ui 1.0.0 sets --hs-text-subtle to rgba(17,24,39,0.52) in light and
+ * rgba(182,185,216,0.62) in dark, which is 3.5:1 and 4.4:1 on our page and card surfaces: below WCAG AA (4.5:1)
+ * for the small text that uses it (StatusTag "queued", DescriptionList labels, footer legal line, field hints).
+ * Same hue and alpha approach as the library, so it stays visibly lighter than --hs-text-muted (0.70 light, solid
+ * #b6b9d8 dark). Contrast with these values:
+ *   light 0.62: 4.83 on bg #f5f5f9, 4.98 on surface #ffffff, 4.87 on surface-3 #f9f9fc
+ *   dark  0.72: 5.67 on bg #090c1a, 5.49 on surface #0f1328, 5.21 on surface-2 #151a33, 4.91 on surface-3 #1b2140
+ * Selectors mirror the library's (`:root,[data-hs-theme=dark]` and `[data-hs-theme=light]`) with one extra
+ * attribute or pseudo-class each, so they win regardless of stylesheet order.
+ */
+:root:root,
+[data-hs-theme="dark"][data-hs-theme] {
+  --hs-text-subtle: rgba(182, 185, 216, 0.72);
+}
+
+[data-hs-theme="light"][data-hs-theme] {
+  --hs-text-subtle: rgba(17, 24, 39, 0.62);
+}
