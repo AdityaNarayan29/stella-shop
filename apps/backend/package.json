@@ -10,6 +10,7 @@
     "dev": "dotenv -e ../../.env -e ../../.env.example -- medusa develop",
     "build": "dotenv -e ../../.env -e ../../.env.example -- medusa build",
     "start": "dotenv -e ../../.env -- medusa start",
+    "link-static": "node scripts/link-static.mjs",
     "migrate": "dotenv -e ../../.env -e ../../.env.example -- medusa db:migrate",
     "seed": "dotenv -e ../../.env -e ../../.env.example -- medusa exec ./src/scripts/seed.ts",
     "create-admin": "dotenv -e ../../.env -e ../../.env.example -- sh -c 'medusa user -e \"$MEDUSA_ADMIN_EMAIL\" -p \"$MEDUSA_ADMIN_PASSWORD\"'",

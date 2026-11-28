@@ -72,10 +72,27 @@ describe('/account/orders/[id]', () => {
     expect(metadata.robots).toEqual({ index: false });
   });
 
-  it('is titled Order and noindex when the order is not found', async () => {
+  it('calls notFound from the metadata when the order is not found, so the response is a real 404 (#47)', async () => {
     vi.mocked(getCustomerOrder).mockResolvedValue(null);
-    const metadata = await generateMetadata(props('order_meta_missing'));
-    expect(metadata.title).toBe('Order');
-    expect(metadata.robots).toEqual({ index: false });
+    await expect(generateMetadata(props('order_meta_missing'))).rejects.toThrow(
+      'NEXT_HTTP_ERROR_FALLBACK;404',
+    );
+    expect(notFound).toHaveBeenCalledOnce();
+  });
+
+  it('checks the customer in the metadata before reading the order', async () => {
+    vi.mocked(getCustomerOrder).mockResolvedValue(orderFixture);
+    await generateMetadata(props('order_meta_guard'));
+    expect(requireCustomer).toHaveBeenCalledWith('/account/orders/order_meta_guard');
+    const guardCall = vi.mocked(requireCustomer).mock.invocationCallOrder[0] ?? Number.POSITIVE_INFINITY;
+    const readCall = vi.mocked(getCustomerOrder).mock.invocationCallOrder[0] ?? 0;
+    expect(guardCall).toBeLessThan(readCall);
+  });
+
+  it('redirects a signed-out visitor from the metadata instead of answering 404', async () => {
+    vi.mocked(requireCustomer).mockRejectedValueOnce(new Error('NEXT_REDIRECT'));
+    await expect(generateMetadata(props('order_meta_signed_out'))).rejects.toThrow('NEXT_REDIRECT');
+    expect(getCustomerOrder).not.toHaveBeenCalled();
+    expect(notFound).not.toHaveBeenCalled();
   });
 });
