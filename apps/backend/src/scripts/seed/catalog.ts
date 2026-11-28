@@ -20,7 +20,7 @@ export interface CatalogSeedResult {
 
 /**
  * Catalog step of the seed (contracts/seed.md): category tree, collections, fixture products (plus the mock catalog
- * in full mode, from E3) and the "Weekend deals" sale price list. Idempotent: everything is upserted by handle,
+ * in full mode) and the "Weekend deals" sale price list. Idempotent: everything is upserted by handle,
  * sku or title, and images are uploaded only when their image_version changes.
  */
 export async function seedCatalog(
