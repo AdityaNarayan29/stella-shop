@@ -92,6 +92,19 @@ export function MiniBag() {
           </Text>
         </div>
         <div className="flex flex-col gap-2">
+          {cart.has_issues ? (
+            <Text as="p" variant="small" tone="muted">
+              Fix the items in your bag to go to checkout.
+            </Text>
+          ) : (
+            <Link
+              href={routes.checkout()}
+              onClick={closeMiniBag}
+              className="hs-btn hs-btn--primary hs-btn--product hs-btn--full"
+            >
+              <span className="hs-btn__label">Go to checkout</span>
+            </Link>
+          )}
           <Link
             href={routes.cart()}
             onClick={closeMiniBag}
