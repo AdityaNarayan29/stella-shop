@@ -48,6 +48,32 @@ function adminBundlerDepAliases(): { find: RegExp; replacement: string }[] {
 
 const redisUrl = requireEnv('REDIS_URL');
 
+/**
+ * Card payments through Stripe, only when STRIPE_API_KEY is set (test keys for the demo). The provider registers
+ * as pp_stripe_stripe; the seed adds it to the UAE region. Pay on delivery (pp_system_default) is always there.
+ * Payments are authorised at checkout and captured from the admin (Medusa's default manual capture).
+ */
+const stripeApiKey = process.env.STRIPE_API_KEY;
+const paymentModule = stripeApiKey
+  ? [
+      {
+        resolve: '@medusajs/medusa/payment',
+        options: {
+          providers: [
+            {
+              resolve: '@medusajs/medusa/payment-stripe',
+              id: 'stripe',
+              options: {
+                apiKey: stripeApiKey,
+                webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || undefined,
+              },
+            },
+          ],
+        },
+      },
+    ]
+  : [];
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: requireEnv('DATABASE_URL'),
@@ -72,6 +98,7 @@ module.exports = defineConfig({
   },
   // No Caching Module: it is behind the WIP `caching` feature flag in Medusa 2.23.1 (docs/ARCHITECTURE.md).
   modules: [
+    ...paymentModule,
     {
       resolve: '@medusajs/medusa/event-bus-redis',
       options: { redisUrl },

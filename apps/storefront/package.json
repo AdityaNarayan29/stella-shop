@@ -19,6 +19,8 @@
     "@hire-stella/ui": "1.0.0",
     "@medusajs/js-sdk": "2.23.1",
     "@stella-shop/contracts": "workspace:*",
+    "@stripe/react-stripe-js": "7.1.0",
+    "@stripe/stripe-js": "10.3.0",
     "lucide-react": "1.76.0",
     "next": "16.4.6",
     "react": "19.3.1",

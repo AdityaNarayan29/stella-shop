@@ -16,6 +16,7 @@ interface PaymentStepProps {
 const PROVIDER_NOTES: Readonly<Record<string, string>> = {
   pp_system_default:
     'Pay the courier in cash or by card when your order arrives. Demo store: nothing is charged.',
+  pp_stripe_stripe: 'Pay now by card through Stripe. Test mode: no real money moves.',
 };
 
 /**

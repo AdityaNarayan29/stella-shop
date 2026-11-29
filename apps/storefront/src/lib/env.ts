@@ -18,6 +18,8 @@ const envSchema = z.object({
   STOREFRONT_URL: z.preprocess(emptyToUndefined, z.url().default('http://localhost:3100')),
   PORT: z.preprocess(emptyToUndefined, z.coerce.number().int().positive().default(3100)),
   MEDIA_HOSTS: z.preprocess(emptyToUndefined, z.string().default('localhost:9000')),
+  /** Stripe publishable key (pk_test_… for the demo). Unset: the card option is hidden even if Medusa offers it. */
+  STRIPE_PUBLISHABLE_KEY: z.preprocess(emptyToUndefined, z.string().trim().startsWith('pk_').optional()),
   STOREFRONT_PROXY_SECRET: z.preprocess(
     emptyToUndefined,
     z.string().min(1).default('dev-proxy-secret-change-me'),

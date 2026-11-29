@@ -9,6 +9,7 @@ import {
   type Totals,
   UAE_EMIRATES,
 } from '@stella-shop/contracts';
+import { PAYMENT_PROVIDER_LABELS } from '@/lib/medusa/mappers/checkout';
 import { mapOrderStatus } from './order-status';
 
 /**
@@ -179,7 +180,7 @@ function paymentLabel(order: MedusaOrder): string {
   const providerId = payments[0]?.provider_id;
   if (!providerId) return '';
   const labels: Record<string, string> = SEED_COMMERCE.payment_provider_labels;
-  return labels[providerId] ?? providerId;
+  return labels[providerId] ?? PAYMENT_PROVIDER_LABELS[providerId] ?? providerId;
 }
 
 export function toOrderSummary(order: MedusaOrder): OrderSummary {
