@@ -111,6 +111,10 @@ secrets_yaml() {
     - { name: proxy-secret, value: "$STOREFRONT_PROXY_SECRET" }
     - { name: admin-password, value: "$MEDUSA_ADMIN_PASSWORD" }
 YAML
+  # Optional card payments: only when STRIPE_API_KEY is in deploy/.env.azure (Azure rejects empty secrets).
+  [ -n "${STRIPE_API_KEY:-}" ] && echo "    - { name: stripe-api-key, value: \"$STRIPE_API_KEY\" }"
+  [ -n "${STRIPE_WEBHOOK_SECRET:-}" ] && echo "    - { name: stripe-webhook-secret, value: \"$STRIPE_WEBHOOK_SECRET\" }"
+  return 0
 }
 env_yaml() {
   cat <<YAML
@@ -135,6 +139,9 @@ env_yaml() {
         - { name: MEDUSA_ADMIN_EMAIL, value: "$MEDUSA_ADMIN_EMAIL" }
         - { name: MEDUSA_ADMIN_PASSWORD, secretRef: admin-password }
 YAML
+  [ -n "${STRIPE_API_KEY:-}" ] && echo "        - { name: STRIPE_API_KEY, secretRef: stripe-api-key }"
+  [ -n "${STRIPE_WEBHOOK_SECRET:-}" ] && echo "        - { name: STRIPE_WEBHOOK_SECRET, secretRef: stripe-webhook-secret }"
+  return 0
 }
 
 say "Setup job $JOB (migrate, seed, admin user)"

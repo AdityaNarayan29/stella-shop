@@ -60,6 +60,8 @@ ENV_VARS=(
   "STOREFRONT_URL=$WEB_URL" "MEDIA_HOSTS=${API}.${DOMAIN}"
   "STOREFRONT_PROXY_SECRET=secretref:proxy-secret"
 )
+# Optional card payments: the publishable key is public by design, so a plain env var is fine.
+[ -n "${STRIPE_PUBLISHABLE_KEY:-}" ] && ENV_VARS+=("STRIPE_PUBLISHABLE_KEY=$STRIPE_PUBLISHABLE_KEY")
 say "Storefront $WEB"
 if exists az containerapp show -g "$RG" -n "$WEB"; then
   az containerapp secret set -g "$RG" -n "$WEB" --secrets "${SECRETS[@]}" -o none
