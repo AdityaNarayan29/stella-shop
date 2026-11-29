@@ -12,9 +12,9 @@ import { PaymentStep } from '@/components/checkout/PaymentStep';
 import { ReviewStep } from '@/components/checkout/ReviewStep';
 import { StepSummary } from '@/components/checkout/StepSummary';
 import { getCustomer, listPaymentProviders, listShippingOptions } from '@/lib/data';
-import { getCheckoutCart } from '@/lib/data/checkout-queries';
+import { getCheckoutCart, getStripePayment } from '@/lib/data/checkout-queries';
 import { formatMoney } from '@/lib/format/money';
-import { PAYMENT_PROVIDER_LABELS } from '@/lib/medusa/mappers/checkout';
+import { PAYMENT_PROVIDER_LABELS, STRIPE_PROVIDER_ID } from '@/lib/medusa/mappers/checkout';
 
 interface CheckoutPageProps {
   searchParams: Promise<{ step?: string | string[] }>;
@@ -90,9 +90,11 @@ function summaries(cart: CartView, step: CheckoutStep) {
 export default async function CheckoutPage({ searchParams }: CheckoutPageProps) {
   const { cart, step } = await resolveStep(searchParams);
   const customer = await getCustomer();
-  const [shippingOptions, providers] = await Promise.all([
+  const paysByCard = cart.payment_provider_id === STRIPE_PROVIDER_ID;
+  const [shippingOptions, providers, stripe] = await Promise.all([
     step === 'delivery' ? listShippingOptions() : Promise.resolve([]),
     step === 'payment' ? listPaymentProviders() : Promise.resolve([]),
+    step === 'review' && paysByCard ? getStripePayment() : Promise.resolve(null),
   ]);
 
   return (
@@ -117,7 +119,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
             {step === 'address' && <AddressStep cart={cart} customer={customer} />}
             {step === 'delivery' && <DeliveryStep cart={cart} options={shippingOptions} />}
             {step === 'payment' && <PaymentStep cart={cart} providers={providers} />}
-            {step === 'review' && <ReviewStep />}
+            {step === 'review' && <ReviewStep stripe={stripe} cardUnavailable={paysByCard && !stripe} />}
           </section>
         </div>
         <CheckoutOrderSummary cart={cart} />

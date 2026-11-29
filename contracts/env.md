@@ -56,6 +56,8 @@ are for local development only.
 | `MEDUSA_ADMIN_EMAIL` | `admin@stella.shop.test` | created by `make setup` |
 | `MEDUSA_ADMIN_PASSWORD` | `stella-admin-dev` | dev only |
 | `SEED_MODE` | `full` | `minimal` = fixtures only (fast local reset). `make setup`, `make e2e` and CI use `full` |
+| `STRIPE_API_KEY` | _(empty)_ | Stripe secret key (`sk_test_…`). Set: registers the card provider `pp_stripe_stripe` and the seed adds it to the UAE region. Empty: pay on delivery only |
+| `STRIPE_WEBHOOK_SECRET` | _(empty)_ | Stripe webhook signing secret (`whsec_…`) for `/hooks/payment/stripe_stripe`; optional for card payments without redirects |
 
 ## Storefront (`apps/storefront`, read only in `src/lib/env.ts`, all server-only)
 
@@ -66,6 +68,7 @@ are for local development only.
 | `STOREFRONT_URL` | `http://localhost:3100` | canonical URLs, sitemap, OG |
 | `PORT` | `3100` | `next dev -p` / `next start -p` |
 | `MEDIA_HOSTS` | `localhost:9000` | comma list of public image hosts: `next/image` `remotePatterns` and CSP `img-src` |
+| `STRIPE_PUBLISHABLE_KEY` | _(empty)_ | Stripe publishable key (`pk_test_…`), passed to the card form on review. Empty: the card option is hidden |
 | `STOREFRONT_PROXY_SECRET` | `dev-proxy-secret-change-me` | sent with the client IP (`x-stella-client-ip`) on auth calls |
 
 ## E2E

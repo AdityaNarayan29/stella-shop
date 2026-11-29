@@ -7,7 +7,11 @@ import shippingOptionsFixture from '@/lib/medusa/mappers/__fixtures__/store-ship
 import { SHIPPING_OPTION_FIELDS } from '@/lib/medusa/mappers/checkout';
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/env', () => ({ env: { NODE_ENV: 'test' } }));
+const envMock = vi.hoisted(() => ({
+  NODE_ENV: 'test',
+  STRIPE_PUBLISHABLE_KEY: undefined as string | undefined,
+}));
+vi.mock('@/lib/env', () => ({ env: envMock }));
 
 const fetchMock = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/medusa/sdk', () => ({ sdk: { client: { fetch: fetchMock } } }));
@@ -104,6 +108,28 @@ describe('listPaymentProviders', () => {
       query: { region_id: REGION.id },
       cache: 'no-store',
     });
+  });
+
+  const withStripe = { payment_providers: [{ id: 'pp_system_default' }, { id: 'pp_stripe_stripe' }] };
+
+  it('hides card payment when the storefront has no Stripe publishable key', async () => {
+    envMock.STRIPE_PUBLISHABLE_KEY = undefined;
+    getRegionMock.mockResolvedValueOnce(REGION);
+    fetchMock.mockResolvedValueOnce(withStripe);
+    await expect(listPaymentProviders()).resolves.toEqual([
+      { id: 'pp_system_default', label: 'Pay on delivery (test)' },
+    ]);
+  });
+
+  it('offers card payment when the publishable key is set', async () => {
+    envMock.STRIPE_PUBLISHABLE_KEY = 'pk_test_123';
+    getRegionMock.mockResolvedValueOnce(REGION);
+    fetchMock.mockResolvedValueOnce(withStripe);
+    await expect(listPaymentProviders()).resolves.toEqual([
+      { id: 'pp_system_default', label: 'Pay on delivery (test)' },
+      { id: 'pp_stripe_stripe', label: 'Card (Stripe test)' },
+    ]);
+    envMock.STRIPE_PUBLISHABLE_KEY = undefined;
   });
 });
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import paymentProvidersFixture from '@/lib/medusa/mappers/__fixtures__/store-payment-providers.json';
 import shippingOptionsFixture from '@/lib/medusa/mappers/__fixtures__/store-shipping-options.json';
-import { toPaymentProviderViews, toShippingOptionViews } from './checkout';
+import { toPaymentProviderViews, toShippingOptionViews, toStripeClientSecret } from './checkout';
 
 describe('toShippingOptionViews', () => {
   it('maps the recorded options to Standard then Express with AED prices', () => {
@@ -58,8 +58,37 @@ describe('toPaymentProviderViews', () => {
   it('drops providers without a label', () => {
     expect(
       toPaymentProviderViews({
-        payment_providers: [{ id: 'pp_stripe_stripe' }, { id: 'pp_system_default' }, { id: 'toString' }],
+        payment_providers: [{ id: 'pp_paypal_paypal' }, { id: 'pp_system_default' }, { id: 'toString' }],
       }),
     ).toEqual([{ id: 'pp_system_default', label: 'Pay on delivery (test)' }]);
+  });
+
+  it('labels the Stripe card provider', () => {
+    expect(toPaymentProviderViews({ payment_providers: [{ id: 'pp_stripe_stripe' }] })).toEqual([
+      { id: 'pp_stripe_stripe', label: 'Card (Stripe test)' },
+    ]);
+  });
+});
+
+describe('toStripeClientSecret', () => {
+  const cartWith = (sessions: unknown[]) => ({
+    cart: { id: 'cart_1', payment_collection: { payment_sessions: sessions } },
+  });
+
+  it('reads the client secret of the Stripe session', () => {
+    expect(
+      toStripeClientSecret(
+        cartWith([
+          { provider_id: 'pp_system_default', data: {} },
+          { provider_id: 'pp_stripe_stripe', data: { client_secret: 'pi_1_secret_2' } },
+        ]),
+      ),
+    ).toBe('pi_1_secret_2');
+  });
+
+  it('is null without a Stripe session or a secret', () => {
+    expect(toStripeClientSecret(cartWith([{ provider_id: 'pp_system_default', data: {} }]))).toBeNull();
+    expect(toStripeClientSecret(cartWith([{ provider_id: 'pp_stripe_stripe', data: {} }]))).toBeNull();
+    expect(toStripeClientSecret({ cart: { id: 'cart_1', payment_collection: null } })).toBeNull();
   });
 });

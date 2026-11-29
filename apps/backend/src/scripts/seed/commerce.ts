@@ -11,6 +11,7 @@ import {
   createTaxRegionsWorkflow,
   linkSalesChannelsToApiKeyWorkflow,
   linkSalesChannelsToStockLocationWorkflow,
+  updateRegionsWorkflow,
   updateStoresWorkflow,
 } from '@medusajs/medusa/core-flows';
 import { SEED_COMMERCE } from '../../lib/contracts-runtime';
@@ -42,6 +43,7 @@ export async function seedCommerce(container: MedusaContainer): Promise<Commerce
 
   const salesChannelId = await ensureSalesChannel(container);
   const regionId = await ensureRegion(container);
+  await ensureOptionalPaymentProviders(container, regionId);
   const storeId = await ensureStore(container, salesChannelId, regionId);
   await ensureTaxInclusivePrices(container, regionId);
   await ensureTaxRegion(container);
@@ -111,6 +113,32 @@ async function ensureRegion(container: MedusaContainer): Promise<string> {
     },
   });
   return firstId(result, 'region');
+}
+
+/** Stripe's card provider id when medusa-config registers it (STRIPE_API_KEY set). */
+export const STRIPE_PROVIDER_ID = 'pp_stripe_stripe';
+
+/**
+ * Adds optional payment providers that are registered in this environment (today only Stripe) to the region, so
+ * the storefront offers them. Never removes one, and does nothing when the provider is not registered, so the
+ * seed stays idempotent with or without Stripe keys.
+ */
+async function ensureOptionalPaymentProviders(container: MedusaContainer, regionId: string): Promise<void> {
+  const payments = container.resolve(Modules.PAYMENT);
+  const registered = await payments.listPaymentProviders({ id: [STRIPE_PROVIDER_ID], is_enabled: true });
+  if (registered.length === 0) return;
+
+  const query = container.resolve(ContainerRegistrationKeys.QUERY);
+  const { data } = await query.graph({
+    entity: 'region',
+    fields: ['payment_providers.id'],
+    filters: { id: regionId },
+  });
+  const current = (data[0]?.payment_providers ?? []).flatMap((p: { id?: string } | null) => (p?.id ? [p.id] : []));
+  if (current.includes(STRIPE_PROVIDER_ID)) return;
+  await updateRegionsWorkflow(container).run({
+    input: { selector: { id: regionId }, update: { payment_providers: [...current, STRIPE_PROVIDER_ID] } },
+  });
 }
 
 async function ensureStore(

@@ -11,7 +11,23 @@ export const SHIPPING_OPTION_FIELDS = 'id,name,price_type,amount,*type,*calculat
 /** Payment providers the storefront offers, with their shopper-facing label. Others are not shown. */
 export const PAYMENT_PROVIDER_LABELS: Readonly<Record<string, string>> = {
   pp_system_default: 'Pay on delivery (test)',
+  pp_stripe_stripe: 'Card (Stripe test)',
 };
+
+/** Medusa's Stripe card provider (medusa-config id 'stripe'). */
+export const STRIPE_PROVIDER_ID = 'pp_stripe_stripe';
+
+/**
+ * The Stripe PaymentIntent client secret of the cart's active Stripe session, from GET /store/carts/:id with
+ * `fields=*payment_collection.payment_sessions`; null when there is none.
+ */
+export function toStripeClientSecret(raw: unknown): string | null {
+  const cart = record(record(raw).cart);
+  const sessions = list(record(cart.payment_collection), 'payment_sessions').map(record);
+  const session = sessions.find((s) => s.provider_id === STRIPE_PROVIDER_ID);
+  const secret = record(session?.data).client_secret;
+  return typeof secret === 'string' && secret !== '' ? secret : null;
+}
 
 type RawRecord = Record<string, unknown>;
 
