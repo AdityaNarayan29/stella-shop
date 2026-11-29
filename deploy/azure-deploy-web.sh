@@ -33,8 +33,11 @@ curl -fsS "$API_URL/health" >/dev/null || { echo "API is not healthy; run deploy
 say "Reading the publishable key through the Admin API"
 ADMIN_TOKEN="$(curl -fsS -X POST "$API_URL/auth/user/emailpass" -H 'content-type: application/json' \
   -d "{\"email\":\"$MEDUSA_ADMIN_EMAIL\",\"password\":\"$MEDUSA_ADMIN_PASSWORD\"}" | jq -r .token)"
-PUBLISHABLE_KEY="$(curl -fsS "$API_URL/admin/api-keys?type=publishable&limit=1" \
-  -H "authorization: Bearer $ADMIN_TOKEN" | jq -r '.api_keys[0].token')"
+# Medusa also creates a "Default Publishable API Key" bound to the empty default sales channel; the seed's key is
+# the one linked to the "Stella Storefront" channel, so pick it by title.
+PUBLISHABLE_KEY="$(curl -fsS "$API_URL/admin/api-keys?type=publishable&limit=50" \
+  -H "authorization: Bearer $ADMIN_TOKEN" \
+  | jq -r '[.api_keys[] | select(.title == "Stella Storefront" and .revoked_at == null)][0].token')"
 [ -n "$PUBLISHABLE_KEY" ] && [ "$PUBLISHABLE_KEY" != null ] || { echo "no publishable key found" >&2; exit 1; }
 
 say "Building stella-web:$TAG"
