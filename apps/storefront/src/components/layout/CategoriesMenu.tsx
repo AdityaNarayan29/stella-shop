@@ -116,7 +116,8 @@ export function CategoriesMenu({ categories, dir = 'ltr' }: CategoriesMenuProps)
         onClick={() => setDrawerOpen(true)}
       >
         <MenuIcon size={20} strokeWidth={1.5} aria-hidden />
-        Categories
+        {/* Icon-only below 640 px so logo, menu, account and bag fit one row at 375 px; the name stays. */}
+        <span className="sr-only sm:not-sr-only">Categories</span>
       </button>
       <Drawer
         open={drawerOpen}
