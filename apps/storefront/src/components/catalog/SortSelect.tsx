@@ -5,14 +5,7 @@ import type { CatalogSort } from '@stella-shop/contracts';
 import { useRouter } from 'next/navigation';
 import type { ChangeEvent } from 'react';
 
-/** Display labels for every catalog sort, in the order the listing offers them. */
-export const SORT_LABELS: Record<CatalogSort, string> = {
-  featured: 'Featured',
-  newest: 'Newest',
-  price_asc: 'Price: low to high',
-  price_desc: 'Price: high to low',
-  name_asc: 'Name: A-Z',
-};
+export { SORT_LABELS } from './sort-labels';
 
 export interface SortSelectOption {
   value: CatalogSort;

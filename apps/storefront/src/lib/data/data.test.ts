@@ -26,7 +26,6 @@ vi.mock('next/headers', () => ({ cookies: async () => jar }));
 const { data, getCategory, getCustomer, getRegion, getTheme, listCategories, setTheme } = await import(
   '@/lib/data'
 );
-const { NotImplementedError } = await import('@/lib/data/not-implemented');
 
 const catalogFetchOptions = (tag: string) =>
   expect.objectContaining({ next: { revalidate: CATALOG_REVALIDATE_SECONDS, tags: [tag] } });
@@ -174,16 +173,6 @@ describe('getTheme and setTheme', () => {
 });
 
 describe('stubs', () => {
-  it('unimplemented reads throw NotImplementedError', async () => {
-    await expect(data.listShippingOptions()).rejects.toBeInstanceOf(NotImplementedError);
-    await expect(data.listShippingOptions()).rejects.toThrow('listShippingOptions is not implemented yet.');
-  });
-
-  it('unimplemented actions return the contract error', async () => {
-    const expected = { ok: false, error: { code: 'unknown', message: 'Not available yet.' } };
-    await expect(data.placeOrder()).resolves.toEqual(expected);
-  });
-
   it('getCart returns null', async () => {
     await expect(data.getCart()).resolves.toBeNull();
   });

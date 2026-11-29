@@ -14,7 +14,8 @@ import {
 import { FilterDrawer } from './FilterDrawer';
 import { type ListingEmptyCategory, ListingEmptyState } from './ListingEmptyState';
 import { ProductGrid } from './ProductGrid';
-import { SORT_LABELS, SortSelect, type SortSelectOption } from './SortSelect';
+import { SortSelect, type SortSelectOption } from './SortSelect';
+import { SORT_LABELS } from './sort-labels';
 
 export interface ListingViewProps {
   /** Listing path without a query: `/c/<handle>` or `/search`. */
